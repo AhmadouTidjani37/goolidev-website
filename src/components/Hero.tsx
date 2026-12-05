@@ -14,7 +14,7 @@ export function Hero() {
     // On ajoute les classes rounded-t-[30%] pour les coins supérieurs
      <section 
       id="section-accueil" 
-      className="scroll-target relative overflow-hidden bg-gray-50 rounded-t-[8%] mt-[10px] pt-24 md:pt-28 lg:pt-32 pb-16 lg:pb-24"
+      className="scroll-target relative overflow-hidden bg-gray-50 rounded-t-[5%] mt-[10px] pt-24 md:pt-28 lg:pt-32 pb-16 lg:pb-24"
     >
       {/* ... le reste de ton code reste identique ... */}
       
