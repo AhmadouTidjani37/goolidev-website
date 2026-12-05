@@ -22,12 +22,12 @@ export function Hero() {
                   <span className="h-2 w-2 rounded-full bg-whatsapp" />
                  Cyber café · Clients partout à Touboro !
                 </p>
-                <h1 className="font-bold text-gray-900 text-hero">
+                <h3 className="font-bold text-gray-900 text-hero">
                   <span className="block">Votre partenaire digital pour Cyber Café, Saisie et Imprimerie</span>
                   <span className="block bg-gradient-to-r from-accent via-brand-500 to-brand-600 bg-clip-text text-transparent">
                   Création de sites web et Applications, affiches publicitaires (Guide digital) à votre budget.
                   </span>
-                </h1>
+                </h3>
                 <p className="text-gray-700 text-body max-w-xl">
                   Nous concevons, développons et mettons en ligne des outils qui servent votre activité :
                   site vitrine, boutique, plateforme avec comptes clients ou application Android et iOS.
