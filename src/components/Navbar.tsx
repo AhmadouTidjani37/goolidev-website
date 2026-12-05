@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowRight, Home, Briefcase, Image as ImageIcon, Info } from 'lucide-react';
 import { site, navItems } from '../data/site';
 import { useStickyNav } from '../hooks/useStickyNav';
 
@@ -7,83 +7,125 @@ export function Navbar() {
   const scrolled = useStickyNav();
   const [open, setOpen] = useState(false);
 
+  // On associe des icônes aux liens du menu (adapte les href dans site.ts pour que ça marche)
+  const getIcon = (label: string) => {
+    switch (label.toLowerCase()) {
+      case 'accueil': return <Home className="w-4 h-4" />;
+      case 'solutions': return <Briefcase className="w-4 h-4" />;
+      case 'réalisations': return <ImageIcon className="w-4 h-4" />;
+      case 'l’agence': return <Info className="w-4 h-4" />;
+      default: return null;
+    }
+  };
+
   return (
-    <nav
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ease-out will-change-transform ${
-        scrolled ? 'bg-white shadow-sm' : 'bg-white'
-      }`}
-    >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between transition-all duration-300 h-16 md:h-20">
-          <a className="flex items-center gap-3 group" href="#section-accueil">
-            <div className="relative w-9 h-9 md:w-11 md:h-11 transition-transform duration-300 group-hover:scale-110">
-              <img
-                alt={site.name}
-                className="object-contain absolute inset-0 w-full h-full"
-                src={site.logo}
-              />
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="text-sm md:text-base font-bold text-gray-800">
-                {site.name}
-              </span>
-              <span className="text-[11px] md:text-sm font-medium text-brand-500">
-                Agence Digitale
-              </span>
-            </div>
-          </a>
-
-          <nav className="hidden md:flex items-center gap-5 lg:gap-8">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                className="text-sm lg:text-base font-medium text-gray-700 hover:text-brand-500 transition-colors relative group"
-                href={item.href}
-              >
-                {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-brand-500 to-accent transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
-            <a
-              className="relative overflow-hidden rounded-full bg-gradient-to-r from-brand-500 to-accent px-4 lg:px-5 py-2 lg:py-2.5 text-xs lg:text-sm font-medium text-white hover:from-brand-600 hover:to-brand-500 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
-              href="#section-contact"
-            >
-              Demander un devis
-            </a>
-          </nav>
-
-          <button
-            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="md:hidden p-2 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors"
+    <>
+      {/* Conteneur principal qui gère le défilement */}
+      <div className={`sticky top-0 z-50 w-full transition-all duration-500 ${scrolled ? 'pt-3' : 'pt-5'}`}>
+        
+        {/* L'îlot flottant */}
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <nav
+            className={`relative flex items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 ${
+              scrolled
+                ? 'bg-white/80 backdrop-blur-xl border border-gray-200/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)]'
+                : 'bg-white border border-transparent shadow-sm'
+            }`}
           >
-            {open ? <X className="w-6 h-6 text-gray-700" /> : <Menu className="w-6 h-6 text-gray-700" />}
-          </button>
-        </div>
-
-        {open && (
-          <div className="md:hidden pb-4 space-y-2">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="#section-contact"
-              onClick={() => setOpen(false)}
-              className="block text-center rounded-full bg-gradient-to-r from-brand-500 to-accent px-4 py-2.5 text-sm font-medium text-white"
-            >
-              Demander un devis
+            {/* Logo */}
+            <a className="flex items-center gap-3 group pl-2" href="#section-accueil">
+              <div className="relative w-9 h-9 transition-transform duration-500 group-hover:rotate-[15deg]">
+                <img
+                  alt={site.name}
+                  className="object-contain absolute inset-0 w-full h-full"
+                  src={site.logo}
+                />
+              </div>
+              <div className="flex flex-col leading-none">
+                <span className="text-base font-extrabold text-gray-900 tracking-tight">
+                  {site.name}
+                </span>
+                <span className="text-[10px] font-bold text-brand-500 uppercase tracking-widest mt-1">
+                  Agence Digitale
+                </span>
+              </div>
             </a>
-          </div>
-        )}
+
+            {/* Menu Desktop (Centré) */}
+            <div className="hidden lg:flex items-center gap-1 bg-gray-50/50 p-1 rounded-full border border-gray-100">
+              {navItems.map((item) => (
+                <a
+                  key={item.label}
+                  className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-brand-600 hover:bg-white hover:shadow-sm transition-all duration-300"
+                  href={item.href}
+                >
+                  {getIcon(item.label)}
+                  {item.label}
+                </a>
+              ))}
+            </div>
+
+            {/* Boutons Droite */}
+            <div className="hidden lg:flex items-center gap-3 pr-1">
+              <a
+                href="#section-contact"
+                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gray-900 px-6 py-2.5 text-sm font-bold text-white transition-all hover:scale-105 active:scale-95"
+              >
+                {/* Effet de brillance au survol */}
+                <span className="absolute inset-0 bg-gradient-to-r from-brand-500 to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+                <span className="relative z-10 flex items-center gap-2">
+                  Demander un devis
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </a>
+            </div>
+
+            {/* Bouton Mobile (Menu Burger) */}
+            <button
+              aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+              onClick={() => setOpen((v) => !v)}
+              className="lg:hidden relative z-[60] p-2.5 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+            >
+              {open ? <X className="w-5 h-5 text-gray-900" /> : <Menu className="w-5 h-5 text-gray-900" />}
+            </button>
+          </nav>
+        </div>
       </div>
-    </nav>
+
+      {/* Menu Mobile (Plein écran) */}
+      <div
+        className={`fixed inset-0 z-40 bg-white/95 backdrop-blur-2xl transition-all duration-500 lg:hidden flex flex-col justify-center items-center ${
+          open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="flex flex-col items-center gap-6 w-full max-w-sm px-6">
+          {navItems.map((item, i) => (
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className={`flex items-center gap-4 text-2xl font-bold text-gray-800 hover:text-brand-500 transition-all duration-500 w-full justify-center ${
+                open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+              }`}
+              style={{ transitionDelay: `${i * 50}ms` }}
+            >
+              {getIcon(item.label)}
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="#section-contact"
+            onClick={() => setOpen(false)}
+            className={`mt-8 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-brand-500 to-accent px-6 py-4 text-lg font-bold text-white shadow-xl shadow-brand-500/30 transition-all duration-500 ${
+              open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+            }`}
+            style={{ transitionDelay: `${navItems.length * 50}ms` }}
+          >
+            Demander un devis
+            <ArrowRight className="w-5 h-5" />
+          </a>
+        </div>
+      </div>
+    </>
   );
 }
