@@ -4,11 +4,11 @@ import { SideTOC } from './components/SideTOC';
 import { Hero } from './components/Hero';
 import { TechStack } from './components/TechStack';
 import { Services } from './components/Services';
-import { MotionDemo } from './components/MotionDemo';
 import { Method } from './components/Method';
 import { Realisations } from './components/Realisations';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { Offres } from './components/MotionDemo';
 
 function App() {
   return (
@@ -20,7 +20,7 @@ function App() {
         <Hero />
         <TechStack />
         <Services />
-        <MotionDemo />
+        <Offres />
         <Method />
         <Realisations />
         <Contact />

@@ -158,3 +158,29 @@ body {
 .animate-fade-up {
   animation: fadeUp 0.8s ease-out forwards;
 }
+
+
+/* Animation de la pièce d'argent */
+@keyframes coinFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(15deg);
+  }
+}
+
+.animate-coin-float {
+  display: inline-block;
+  animation: coinFloat 2s ease-in-out infinite;
+}
+
+/* Animation de rotation lente (pour l'étoile) */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 4s linear infinite;
+}
