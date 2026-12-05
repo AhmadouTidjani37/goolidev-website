@@ -30,32 +30,46 @@ export function Services() {
           </div>
 
           {/* Grille des services */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 md:gap-6">
-            {services.map((service) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 md:gap-6 items-start">
+            {services.map((service, index) => {
               const Icon = iconMap[service.icon];
+              // On définit quels index sont mis en avant : 0 (Saisie), 1 (Design) et 3 (Mobile)
+              const isFeatured = index === 0 || index === 1 || index === 3;
+
               return (
                 <article
                   key={service.id}
-                  className="group relative flex flex-col bg-white border border-gray-200 p-6 md:p-7 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 rounded-2xl md:rounded-3xl"
+                  className={`group relative flex flex-col p-6 md:p-7 transition-all duration-300 rounded-2xl md:rounded-3xl ${
+                    isFeatured
+                      ? 'bg-gradient-to-b from-brand-600 to-brand-800 shadow-2xl md:-translate-y-2 border-transparent'
+                      : 'bg-white border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-0.5'
+                  }`}
                 >
-                  <span className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-brand-500/30 group-hover:border-brand-500 rounded-tl-lg transition-colors" />
-                  <span className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-brand-500/30 group-hover:border-brand-500 rounded-br-lg transition-colors" />
+                  {/* Badge "Le plus demandé" */}
+                  {isFeatured && (
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-yellow-400 text-yellow-900 text-[10px] md:text-xs font-bold px-3 md:px-4 py-1 rounded-b-lg tracking-wide uppercase">
+                      Le plus demandé
+                    </div>
+                  )}
+
+                  <span className={`absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 rounded-tl-lg transition-colors ${isFeatured ? 'border-white/30 group-hover:border-white' : 'border-brand-500/30 group-hover:border-brand-500'}`} />
+                  <span className={`absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 rounded-br-lg transition-colors ${isFeatured ? 'border-white/30 group-hover:border-white' : 'border-brand-500/30 group-hover:border-brand-500'}`} />
                   
-                  <div className="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center mb-5">
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 mt-2 ${isFeatured ? 'bg-white/20 text-white' : 'bg-brand-500/10 text-brand-500'}`}>
                     <Icon className="w-6 h-6" />
                   </div>
                   
-                  <h3 className="text-lg md:text-xl font-semibold text-gray-900 mb-2">
+                  <h3 className={`text-lg md:text-xl font-bold mb-2 ${isFeatured ? 'text-white' : 'text-gray-900'}`}>
                     {service.title}
                   </h3>
-                  <p className="text-gray-600 text-sm md:text-[15px] leading-relaxed mb-4">
+                  <p className={`text-sm md:text-[15px] leading-relaxed mb-4 ${isFeatured ? 'text-brand-100' : 'text-gray-600'}`}>
                     {service.description}
                   </p>
                   
-                  <ul className="space-y-1.5 mb-5 text-sm text-gray-700">
+                  <ul className={`space-y-1.5 mb-5 text-sm ${isFeatured ? 'text-white' : 'text-gray-700'}`}>
                     {service.features.map((f) => (
                       <li key={f} className="flex gap-2">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
+                        <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${isFeatured ? 'bg-yellow-400' : 'bg-brand-500'}`} />
                         {f}
                       </li>
                     ))}
@@ -65,7 +79,11 @@ export function Services() {
                     {service.techs.map((t) => (
                       <span
                         key={t.name}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white text-gray-700 font-medium px-2.5 py-1 text-xs"
+                        className={`inline-flex items-center gap-1.5 rounded-full font-medium px-2.5 py-1 text-xs border ${
+                          isFeatured 
+                            ? 'border-white/20 bg-white/10 text-white' 
+                            : 'border-gray-200 bg-white text-gray-700'
+                        }`}
                       >
                         {t.icon && (
                           <img
@@ -74,7 +92,7 @@ export function Services() {
                             aria-hidden="true"
                             width={20}
                             height={20}
-                            className="w-4 h-4 object-contain"
+                            className={`w-4 h-4 object-contain ${isFeatured ? 'brightness-0 invert' : ''}`}
                             loading="lazy"
                           />
                         )}
@@ -86,7 +104,9 @@ export function Services() {
                   <a
                     target={service.cta.external ? '_blank' : undefined}
                     rel={service.cta.external ? 'noopener noreferrer' : undefined}
-                    className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:text-brand-600"
+                    className={`mt-auto inline-flex items-center gap-1.5 text-sm font-semibold ${
+                      isFeatured ? 'text-white hover:text-yellow-300' : 'text-brand-500 hover:text-brand-600'
+                    }`}
                     href={service.cta.href}
                   >
                     {service.cta.label}
@@ -98,7 +118,7 @@ export function Services() {
           </div>
 
           {/* Bouton d'action en bas */}
-          <div className="mt-10 md:mt-12 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-5">
+          <div className="mt-12 md:mt-16 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-5">
             <a
               className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm md:text-base font-semibold text-white bg-gradient-to-r from-brand-500 to-brand-600 hover:from-accent hover:to-brand-500 rounded-xl transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 w-full sm:w-auto"
               href="#section-contact"
