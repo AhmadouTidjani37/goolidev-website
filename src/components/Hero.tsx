@@ -25,7 +25,7 @@ export function Hero() {
                 <h1 className="font-bold text-gray-900 text-hero">
                   <span className="block">Votre partenaire digital pour Cyber Café, Saisie et Imprimerie</span>
                   <span className="block bg-gradient-to-r from-accent via-brand-500 to-brand-600 bg-clip-text text-transparent">
-                  Création de sites web vitrines, affiches publicitaires et gestion informatique pour les commerces locaux. Simple, rapide et adapté à votre budget.
+                  Création de sites web et Applications, affiches publicitaires (Guide digital) à votre budget.
                   </span>
                 </h1>
                 <p className="text-gray-700 text-body max-w-xl">
