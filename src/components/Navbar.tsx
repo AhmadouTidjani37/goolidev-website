@@ -28,7 +28,7 @@ export function Navbar() {
                 {site.name}
               </span>
               <span className="text-[11px] md:text-sm font-medium text-brand-500">
-                Studio
+                Agence Digitale
               </span>
             </div>
           </a>
