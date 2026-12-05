@@ -1,128 +1,161 @@
-import { useState } from 'react';
-import { Download, Pause, Play, RotateCcw } from 'lucide-react';
+import { Check, MessageCircle, Zap, Printer, FileText } from 'lucide-react';
 import { site } from '../data/site';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
 
 export function MotionDemo() {
-  const [paused, setPaused] = useState(true);
-  const [resetKey, setResetKey] = useState(0);
-
   return (
-    <div id="section-motion" className="scroll-target">
-      <section className="relative overflow-hidden bg-white py-16 md:py-20">
-        <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">
-          <div>
+    <div id="section-offres" className="scroll-target">
+      <section className="relative overflow-hidden bg-gray-50 py-16 md:py-24">
+        <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          
+          {/* En-tête de la section */}
+          <div className="text-center max-w-3xl mx-auto mb-12">
             <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-500">
-              Motion design
+              Tarifs & Offres
             </p>
             <h2 className="text-section font-bold text-gray-900">
-              Des publicités vidéo <span className="text-brand-500">qui arrêtent le défilement</span>
+              Des prix clairs pour <span className="text-brand-500">vos besoins</span>
             </h2>
-            <p className="text-body mt-4 max-w-xl text-gray-600">
-              Nous créons vos pubs animées pour Facebook, Instagram, TikTok et YouTube : un message clair
-              en quelques secondes, prêt à être sponsorisé. Voici un exemple, réalisé par notre équipe.
+            <p className="text-body mt-4 text-gray-600">
+              Pas de surprise. Voici nos tarifs de base pour les services les plus demandés. 
+              Contactez-nous pour un devis exact selon votre projet.
             </p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {[
-                'Spots courts de 6 à 30 secondes',
-                'Formats 9:16, 1:1 et 16:9, livrés en MP4',
-                'En français, en anglais ou en espagnol',
-                'Logo animé et vidéo de présentation',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-[15px] text-gray-700">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/10 text-brand-500">
-                    <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 6 9 17l-5-5" />
-                    </svg>
-                  </span>
-                  {item}
+          </div>
+
+          {/* Grille des offres */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            {/* Offre 1 : Saisie */}
+            <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 relative group flex flex-col">
+              <div className="w-14 h-14 bg-blue-50 text-brand-500 rounded-2xl flex items-center justify-center mb-6">
+                <Printer className="w-7 h-7" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Saisie & Bureautique</h3>
+              <p className="text-gray-500 text-sm mb-6">Pour vos mémoires, CV et documents administratifs.</p>
+              
+              <div className="mb-6">
+                <span className="text-3xl font-extrabold text-gray-900">500</span>
+                <span className="text-gray-500 font-medium"> FCFA / page</span>
+              </div>
+              
+              <ul className="space-y-3 mb-8 flex-1">
+                <li className="flex items-center gap-3 text-sm text-gray-700">
+                  <Check className="w-5 h-5 text-green-500 shrink-0" />
+                  Mise en page Word / Excel
                 </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <li className="flex items-center gap-3 text-sm text-gray-700">
+                  <Check className="w-5 h-5 text-green-500 shrink-0" />
+                  Impression Noir & Blanc / Couleur
+                </li>
+                <li className="flex items-center gap-3 text-sm text-gray-700">
+                  <Check className="w-5 h-5 text-green-500 shrink-0" />
+                  Reliure & Plastification
+                </li>
+              </ul>
+              
               <a
                 href={site.whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3 font-semibold text-white transition hover:bg-whatsappDark active:scale-95"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gray-100 px-4 py-3 font-semibold text-gray-800 transition hover:bg-gray-200 active:scale-95"
               >
-                <WhatsAppIcon />
-                Demander une pub vidéo
-              </a>
-              <a
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-gray-200 px-6 py-3 font-semibold text-gray-800 transition hover:border-brand-500 hover:text-brand-500 active:scale-95"
-                href="/communication"
-              >
-                Voir la communication
+                <MessageCircle className="w-5 h-5" />
+                Commander une saisie
               </a>
             </div>
+
+            {/* Offre 2 : Design (Mise en avant) */}
+            <div className="bg-gradient-to-b from-brand-600 to-brand-800 rounded-3xl p-8 shadow-2xl relative transform md:-translate-y-4 flex flex-col">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-yellow-400 text-yellow-900 text-xs font-bold px-4 py-1 rounded-b-lg tracking-wide uppercase">
+                Le plus demandé
+              </div>
+              
+              <div className="w-14 h-14 bg-white/20 text-white rounded-2xl flex items-center justify-center mb-6">
+                <Zap className="w-7 h-7" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">Design & Flyers</h3>
+              <p className="text-brand-100 text-sm mb-6">Affiches publicitaires et logos pour votre commerce.</p>
+              
+              <div className="mb-6">
+                <span className="text-3xl font-extrabold text-white">5 000</span>
+                <span className="text-brand-100 font-medium"> FCFA / visuel</span>
+              </div>
+              
+              <ul className="space-y-3 mb-8 flex-1">
+                <li className="flex items-center gap-3 text-sm text-white">
+                  <Check className="w-5 h-5 text-yellow-400 shrink-0" />
+                  Affiches A4 / A3 (prêt à imprimer)
+                </li>
+                <li className="flex items-center gap-3 text-sm text-white">
+                  <Check className="w-5 h-5 text-yellow-400 shrink-0" />
+                  Cartes de visite pro
+                </li>
+                <li className="flex items-center gap-3 text-sm text-white">
+                  <Check className="w-5 h-5 text-yellow-400 shrink-0" />
+                  Logo pour votre entreprise
+                </li>
+                <li className="flex items-center gap-3 text-sm text-white">
+                  <Check className="w-5 h-5 text-yellow-400 shrink-0" />
+                  2 modifications gratuites
+                </li>
+              </ul>
+              
+              <a
+                href={site.whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 font-semibold text-brand-600 transition hover:bg-gray-50 active:scale-95 shadow-lg"
+              >
+                <MessageCircle className="w-5 h-5" />
+                Demander un design
+              </a>
+            </div>
+
+            {/* Offre 3 : Web */}
+            <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 relative group flex flex-col">
+              <div className="w-14 h-14 bg-blue-50 text-brand-500 rounded-2xl flex items-center justify-center mb-6">
+                <FileText className="w-7 h-7" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Site Web Vitrine</h3>
+              <p className="text-gray-500 text-sm mb-6">Pour que vos clients vous trouvent sur Google.</p>
+              
+              <div className="mb-6">
+                <span className="text-3xl font-extrabold text-gray-900">À partir de 50k</span>
+                <span className="text-gray-500 font-medium"> FCFA</span>
+              </div>
+              
+              <ul className="space-y-3 mb-8 flex-1">
+                <li className="flex items-center gap-3 text-sm text-gray-700">
+                  <Check className="w-5 h-5 text-green-500 shrink-0" />
+                  Site rapide et moderne
+                </li>
+                <li className="flex items-center gap-3 text-sm text-gray-700">
+                  <Check className="w-5 h-5 text-green-500 shrink-0" />
+                  Nom de domaine (.com)
+                </li>
+                <li className="flex items-center gap-3 text-sm text-gray-700">
+                  <Check className="w-5 h-5 text-green-500 shrink-0" />
+                  Formulaire & Bouton WhatsApp
+                </li>
+              </ul>
+              
+              <a
+                href={site.whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gray-100 px-4 py-3 font-semibold text-gray-800 transition hover:bg-gray-200 active:scale-95"
+              >
+                <MessageCircle className="w-5 h-5" />
+                Créer mon site
+              </a>
+            </div>
+
           </div>
 
-          <figure className="mx-auto w-full max-w-[300px]">
-            <figcaption className="mb-3 text-center text-sm font-semibold text-gray-800">
-              Démo de publicité animée réalisée par GooliDev
-            </figcaption>
-            <div className="rounded-[2.4rem] bg-[#0b1620] p-2.5 shadow-2xl ring-1 ring-black/10">
-              <div className="relative overflow-hidden rounded-[1.9rem]">
-                <div key={resetKey} className="mad-stage" data-paused={paused} role="img" aria-label="Démo Mangora">
-                  {/* … reprendre le même contenu HTML que dans le template original … */}
-                  <div className="mad-scene mad-s1">
-                    <div className="mad-abs" style={{ left: 0, right: 0, top: '62cqw', textAlign: 'center' }}>
-                      <span className="mad-h" style={{ animationName: 'mad-word', display: 'inline-block', fontSize: '30cqw' }}>
-                        SOIF
-                      </span>
-                    </div>
-                  </div>
-                  {/* Ajoute les autres scènes mad-s2, mad-s3, mad-s4 selon le template */}
-                  <div className="mad-ui">
-                    <div className="mad-bars">
-                      {[1, 2, 3, 4].map((i) => (
-                        <span key={i} className="mad-bar">
-                          <i style={{ animationName: `mad-p${i}` }} />
-                        </span>
-                      ))}
-                    </div>
-                    <div className="mad-head">
-                      <span className="mad-av" />
-                      <span>
-                        Mangora<small>Sponsorisé</small>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              <button
-                type="button"
-                onClick={() => setPaused((v) => !v)}
-                aria-pressed={paused}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white px-3.5 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 active:scale-95"
-              >
-                {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-                {paused ? 'Lecture' : 'Pause'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setResetKey((k) => k + 1)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white px-3.5 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 active:scale-95"
-              >
-                <RotateCcw className="h-4 w-4" />
-                Rejouer
-              </button>
-              <a
-                className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white px-3.5 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 active:scale-95"
-                href="/communication/pub-motion-fr.mp4"
-                download
-              >
-                <Download className="h-4 w-4" />
-                Télécharger le MP4
-              </a>
-            </div>
-            <p className="mt-3 text-center text-xs leading-relaxed text-gray-500">
-              Spot vertical 9:16 de 12 secondes pour TikTok, Reels et Stories. Marque et prix fictifs.
-            </p>
-          </figure>
+          {/* Note en bas */}
+          <p className="text-center text-sm text-gray-500 mt-10">
+            * Les prix peuvent varier selon la complexité du projet. Contactez-nous pour un devis personnalisé.
+          </p>
+
         </div>
       </section>
     </div>
