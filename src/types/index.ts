@@ -5,10 +5,10 @@ export interface Tech {
 
 export interface Service {
   id: string;
-  // Ajout de 'printer' dans la liste des icônes autorisées
   icon: 'globe' | 'layout' | 'smartphone' | 'pen' | 'printer';
   title: string;
   description: string;
+  image: string; // <-- C'est la ligne qui manquait
   features: string[];
   techs: Tech[];
   cta: { label: string; href: string; external?: boolean };
