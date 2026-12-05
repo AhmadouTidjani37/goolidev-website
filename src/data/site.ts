@@ -8,11 +8,11 @@ export const site = {
   email: 'contact.goolidev@gmail.com',
   
   // Numéro de téléphone (utilisé pour l'affichage)
-  phoneCM: '+237 6XX XX XX XX', 
+  phoneCM: '+237 694497512', 
   
   // Numéro WhatsApp (format international sans le + ni les espaces)
   // Assure-toi de mettre ton vrai numéro ici pour que les liens fonctionnent
-  whatsapp: '2376XXXXXXXX', 
+  whatsapp: '237694497512', 
   
   whatsappMessage: 'Bonjour GooliDev, je souhaite discuter d’un projet (saisie, design, site web...).',
   whatsappUrl(): string {
