@@ -3,13 +3,10 @@ export interface Tech {
   icon: string;
 }
 
-export interface ServiceFeature {
-  label: string;
-}
-
 export interface Service {
   id: string;
-  icon: 'globe' | 'layout' | 'smartphone' | 'pen';
+  // Ajout de 'printer' dans la liste des icônes autorisées
+  icon: 'globe' | 'layout' | 'smartphone' | 'pen' | 'printer';
   title: string;
   description: string;
   features: string[];

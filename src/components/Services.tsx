@@ -7,7 +7,7 @@ const iconMap: Record<Service['icon'], typeof Globe> = {
   layout: LayoutDashboard,
   smartphone: Smartphone,
   pen: PenTool,
-  printer: Printer, // Ajout de l'icône imprimante
+  printer: Printer,
 };
 
 export function Services() {
