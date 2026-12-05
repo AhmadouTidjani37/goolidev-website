@@ -1,10 +1,5 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "build",
-  "framework": "create-react-app",
-  "env": {
-    "DISABLE_ESLINT_PLUGIN": "true",
-    "TSC_COMPILE_ON_ERROR": "true",
-    "CI": "false"
-  }
+  "outputDirectory": "dist",
+  "framework": "vite"
 }
