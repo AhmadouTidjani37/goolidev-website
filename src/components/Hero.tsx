@@ -20,7 +20,7 @@ export function Hero() {
               <div className="space-y-5 md:space-y-6">
                 <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs md:text-sm font-medium text-brand-600 shadow-sm">
                   <span className="h-2 w-2 rounded-full bg-whatsapp" />
-                 Cyber café &amp; mobile · Clients partout à Touboro !
+                 Cyber café · Clients partout à Touboro !
                 </p>
                 <h1 className="font-bold text-gray-900 text-hero">
                   <span className="block">Cyber café, solutions informatiques</span>
