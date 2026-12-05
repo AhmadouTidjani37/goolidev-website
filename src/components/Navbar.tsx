@@ -7,7 +7,6 @@ export function Navbar() {
   const scrolled = useStickyNav();
   const [open, setOpen] = useState(false);
 
-  // Mise à jour des icônes avec les nouveaux labels
   const getIcon = (label: string) => {
     switch (label.toLowerCase()) {
       case 'accueil': return <Home className="w-4 h-4" />;
@@ -20,10 +19,11 @@ export function Navbar() {
   };
 
   return (
-    // ... (le reste du composant reste exactement le même que celui que je t'ai donné précédemment)
     <>
       <div className={`sticky top-0 z-50 w-full transition-all duration-500 ${scrolled ? 'pt-3' : 'pt-5'}`}>
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        
+        {/* On agrandit un peu le conteneur max-w pour laisser plus de place */}
+        <div className="mx-auto max-w-[1350px] px-4 sm:px-6">
           <nav
             className={`relative flex items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 ${
               scrolled
@@ -31,7 +31,8 @@ export function Navbar() {
                 : 'bg-white border border-transparent shadow-sm'
             }`}
           >
-            <a className="flex items-center gap-3 group pl-2" href="#section-accueil">
+            {/* Logo - Taille fixe pour ne pas bouger */}
+            <a className="flex items-center gap-3 group pl-2 shrink-0" href="#section-accueil">
               <div className="relative w-9 h-9 transition-transform duration-500 group-hover:rotate-[15deg]">
                 <img alt={site.name} className="object-contain absolute inset-0 w-full h-full" src={site.logo} />
               </div>
@@ -41,36 +42,40 @@ export function Navbar() {
               </div>
             </a>
 
-            <div className="hidden lg:flex items-center gap-1 bg-gray-50/50 p-1 rounded-full border border-gray-100">
+            {/* Menu Desktop */}
+            <div className="hidden lg:flex items-center gap-1 bg-gray-50/50 p-1 rounded-full border border-gray-100 mx-4">
               {navItems.map((item) => (
                 <a
                   key={item.label}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-brand-600 hover:bg-white hover:shadow-sm transition-all duration-300"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-full text-[13px] xl:text-sm font-semibold text-gray-600 hover:text-brand-600 hover:bg-white hover:shadow-sm transition-all duration-300 whitespace-nowrap"
                   href={item.href}
                 >
-                  {getIcon(item.label)}
+                  {/* Les icônes ne s'affichent que sur les très grands écrans pour gagner de la place */}
+                  <span className="hidden xl:block">{getIcon(item.label)}</span>
                   {item.label}
                 </a>
               ))}
             </div>
 
-            <div className="hidden lg:flex items-center gap-3 pr-1">
+            {/* Bouton Devis */}
+            <div className="hidden lg:flex items-center gap-3 pr-1 shrink-0">
               <a
                 href="#section-contact"
-                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gray-900 px-6 py-2.5 text-sm font-bold text-white transition-all hover:scale-105 active:scale-95"
+                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gray-900 px-5 py-2.5 text-[13px] xl:text-sm font-bold text-white transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-brand-500 to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                 <span className="relative z-10 flex items-center gap-2">
-                  Demander un devis
+                  Devis gratuit
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </a>
             </div>
 
+            {/* Bouton Mobile */}
             <button
               aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
               onClick={() => setOpen((v) => !v)}
-              className="lg:hidden relative z-[60] p-2.5 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+              className="lg:hidden relative z-[60] p-2.5 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors shrink-0"
             >
               {open ? <X className="w-5 h-5 text-gray-900" /> : <Menu className="w-5 h-5 text-gray-900" />}
             </button>
@@ -78,6 +83,7 @@ export function Navbar() {
         </div>
       </div>
 
+      {/* Menu Mobile */}
       <div
         className={`fixed inset-0 z-40 bg-white/95 backdrop-blur-2xl transition-all duration-500 lg:hidden flex flex-col justify-center items-center ${
           open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
@@ -106,7 +112,7 @@ export function Navbar() {
             }`}
             style={{ transitionDelay: `${navItems.length * 50}ms` }}
           >
-            Demander un devis
+            Devis gratuit
             <ArrowRight className="w-5 h-5" />
           </a>
         </div>
