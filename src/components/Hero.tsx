@@ -20,18 +20,16 @@ export function Hero() {
               <div className="space-y-5 md:space-y-6">
                 <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs md:text-sm font-medium text-brand-600 shadow-sm">
                   <span className="h-2 w-2 rounded-full bg-whatsapp" />
-                 Agence Digital partout au cameroun !
+                 Cyber Café · Saisie · Imprimerie · Design . Développement Web & Mobile
                 </p>
                 <h3 className="font-bold text-gray-900 text-hero">
-                  <span className="block">GooliDev - Sites web, apps mobiles et SaaS au Cameroun</span>
+                  <span className="block">Des solutions numériques simples pour votre business.</span>
                   <span className="block bg-gradient-to-r from-accent via-brand-500 to-brand-600 bg-clip-text text-transparent">
                   Solutions digitales basée au cameroun.
                   </span>
                 </h3>
                 <p className="text-gray-700 text-body max-w-xl">
-                  Nous concevons, développons et mettons en ligne des outils qui servent votre activité :
-                  site vitrine, boutique, plateforme avec comptes clients ou application Android et iOS.
-                  Vous échangez directement avec le développeur, du devis à la mise en ligne.
+                 Saisie de documents, mise en page, flyers, création de sites web et applications mobiles. GooliDev accompagne les cyber cafés et les commerces locaux à booster leur activité.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 pt-1">
                   <a
