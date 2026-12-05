@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X, ArrowRight, Home, Briefcase, Image as ImageIcon, Info } from 'lucide-react';
+import { Menu, X, ArrowRight, Home, Briefcase, Tag, Image as ImageIcon, Users } from 'lucide-react';
 import { site, navItems } from '../data/site';
 import { useStickyNav } from '../hooks/useStickyNav';
 
@@ -7,23 +7,22 @@ export function Navbar() {
   const scrolled = useStickyNav();
   const [open, setOpen] = useState(false);
 
-  // On associe des icônes aux liens du menu (adapte les href dans site.ts pour que ça marche)
+  // Mise à jour des icônes avec les nouveaux labels
   const getIcon = (label: string) => {
     switch (label.toLowerCase()) {
       case 'accueil': return <Home className="w-4 h-4" />;
-      case 'solutions': return <Briefcase className="w-4 h-4" />;
-      case 'réalisations': return <ImageIcon className="w-4 h-4" />;
-      case 'l’agence': return <Info className="w-4 h-4" />;
+      case 'nos services': return <Briefcase className="w-4 h-4" />;
+      case 'nos tarifs': return <Tag className="w-4 h-4" />;
+      case 'savoir-faire': return <ImageIcon className="w-4 h-4" />;
+      case 'qui sommes-nous ?': return <Users className="w-4 h-4" />;
       default: return null;
     }
   };
 
   return (
+    // ... (le reste du composant reste exactement le même que celui que je t'ai donné précédemment)
     <>
-      {/* Conteneur principal qui gère le défilement */}
       <div className={`sticky top-0 z-50 w-full transition-all duration-500 ${scrolled ? 'pt-3' : 'pt-5'}`}>
-        
-        {/* L'îlot flottant */}
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <nav
             className={`relative flex items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 ${
@@ -32,26 +31,16 @@ export function Navbar() {
                 : 'bg-white border border-transparent shadow-sm'
             }`}
           >
-            {/* Logo */}
             <a className="flex items-center gap-3 group pl-2" href="#section-accueil">
               <div className="relative w-9 h-9 transition-transform duration-500 group-hover:rotate-[15deg]">
-                <img
-                  alt={site.name}
-                  className="object-contain absolute inset-0 w-full h-full"
-                  src={site.logo}
-                />
+                <img alt={site.name} className="object-contain absolute inset-0 w-full h-full" src={site.logo} />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="text-base font-extrabold text-gray-900 tracking-tight">
-                  {site.name}
-                </span>
-                <span className="text-[10px] font-bold text-brand-500 uppercase tracking-widest mt-1">
-                  Agence Digitale
-                </span>
+                <span className="text-base font-extrabold text-gray-900 tracking-tight">{site.name}</span>
+                <span className="text-[10px] font-bold text-brand-500 uppercase tracking-widest mt-1">Agence Digitale</span>
               </div>
             </a>
 
-            {/* Menu Desktop (Centré) */}
             <div className="hidden lg:flex items-center gap-1 bg-gray-50/50 p-1 rounded-full border border-gray-100">
               {navItems.map((item) => (
                 <a
@@ -65,13 +54,11 @@ export function Navbar() {
               ))}
             </div>
 
-            {/* Boutons Droite */}
             <div className="hidden lg:flex items-center gap-3 pr-1">
               <a
                 href="#section-contact"
                 className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gray-900 px-6 py-2.5 text-sm font-bold text-white transition-all hover:scale-105 active:scale-95"
               >
-                {/* Effet de brillance au survol */}
                 <span className="absolute inset-0 bg-gradient-to-r from-brand-500 to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                 <span className="relative z-10 flex items-center gap-2">
                   Demander un devis
@@ -80,7 +67,6 @@ export function Navbar() {
               </a>
             </div>
 
-            {/* Bouton Mobile (Menu Burger) */}
             <button
               aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
               onClick={() => setOpen((v) => !v)}
@@ -92,7 +78,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Menu Mobile (Plein écran) */}
       <div
         className={`fixed inset-0 z-40 bg-white/95 backdrop-blur-2xl transition-all duration-500 lg:hidden flex flex-col justify-center items-center ${
           open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'

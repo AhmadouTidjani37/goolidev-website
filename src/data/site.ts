@@ -2,14 +2,19 @@ import type { NavItem, SocialLink } from '../types';
 
 export const site = {
   name: 'GooliDev',
-  tagline: 'Agence digitale',
+  tagline: 'Agence Digitale & Bureautique',
   domain: 'goolidev.com',
   url: 'https://goolidev.com',
-  email: 'contact@goolidev.com',
-  phoneCM: '+237 694497512',
-  whatsapp: '687564676', // à remplacer par le vrai numéro
-  whatsappMessage:
-    'Bonjour GooliDev, je souhaite parler d’un projet.',
+  email: 'contact.goolidev@gmail.com',
+  
+  // Numéro de téléphone (utilisé pour l'affichage)
+  phoneCM: '+237 6XX XX XX XX', 
+  
+  // Numéro WhatsApp (format international sans le + ni les espaces)
+  // Assure-toi de mettre ton vrai numéro ici pour que les liens fonctionnent
+  whatsapp: '2376XXXXXXXX', 
+  
+  whatsappMessage: 'Bonjour GooliDev, je souhaite discuter d’un projet (saisie, design, site web...).',
   whatsappUrl(): string {
     return `https://wa.me/${this.whatsapp}?text=${encodeURIComponent(this.whatsappMessage)}`;
   },
@@ -17,34 +22,38 @@ export const site = {
   ogImage: '/og-image.png',
 };
 
+// Les liens du menu principal
 export const navItems: NavItem[] = [
   { label: 'Accueil', href: '#section-accueil' },
-  { label: 'Solutions', href: '/solutions' },
-  { label: 'Réalisations', href: '#section-realisations' },
-  { label: 'Communication', href: '/communication' },
-  { label: 'L’agence', href: '/agence' },
+  { label: 'Nos Services', href: '#section-services' },
+  { label: 'Nos Tarifs', href: '#section-offres' },
+  { label: 'Savoir-faire', href: '#section-realisations' },
+  { label: 'Qui sommes-nous ?', href: '#section-methode' },
 ];
 
+// Les réseaux sociaux (laisser vide ou "#" pour l'instant)
 export const socials: SocialLink[] = [
-  { label: 'Facebook', href: 'https://www.facebook.com/goolidev', icon: 'facebook' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/goolidev', icon: 'linkedin' },
-  { label: 'Instagram', href: 'https://www.instagram.com/goolidev', icon: 'instagram' },
+  { label: 'Facebook', href: '#', icon: 'facebook' },
+  { label: 'LinkedIn', href: '#', icon: 'linkedin' },
+  { label: 'Instagram', href: '#', icon: 'instagram' },
 ];
 
+// Liste des sections pour le menu latéral (SideTOC) et le défilement
 export const sectionIds = [
   'section-accueil',
   'section-services',
-  'section-methode',
+  'section-offres',
   'section-realisations',
-  'section-apropos',
+  'section-methode',
   'section-contact',
 ] as const;
 
+// Les noms qui s'affichent dans le menu latéral
 export const sectionLabels: Record<string, string> = {
   'section-accueil': 'Accueil',
-  'section-services': 'Services',
-  'section-methode': 'Méthode',
-  'section-realisations': 'Réalisations',
-  'section-apropos': 'Pourquoi nous',
+  'section-services': 'Nos Services',
+  'section-offres': 'Nos Tarifs',
+  'section-realisations': 'Savoir-faire',
+  'section-methode': 'Qui sommes-nous ?',
   'section-contact': 'Contact',
 };
