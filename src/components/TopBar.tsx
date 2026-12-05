@@ -1,54 +1,77 @@
 import { site, socials } from '../data/site';
 import { SocialIcon } from './icons/SocialIcons';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
+import { Phone, Mail, Sparkles } from 'lucide-react';
 
 export function TopBar() {
   return (
-    <div className="relative z-40 bg-gradient-to-r from-brand-600 via-brand-500 to-accent text-white">
+    <div className="relative z-50 bg-gray-900 text-gray-300 border-b border-gray-800">
+      {/* Ligne lumineuse animée en haut */}
+      <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-500 to-transparent opacity-50"></div>
+
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-9 text-xs">
-          <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex items-center justify-between h-10 text-xs font-medium">
+          
+          {/* Partie Gauche : Infos de contact */}
+          <div className="flex items-center gap-4 sm:gap-6">
+            {/* Badge d'état animé */}
+            <div className="hidden md:flex items-center gap-1.5 text-brand-400 bg-brand-500/10 px-2.5 py-1 rounded-full border border-brand-500/20">
+              <Sparkles className="w-3 h-3 animate-pulse" />
+              <span>Disponible pour vos projets</span>
+            </div>
+
             <a
               href={site.whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-white/80 transition-colors"
+              className="group flex items-center gap-1.5 hover:text-white transition-colors"
             >
-              <WhatsAppIcon className="w-3.5 h-3.5" />
-              <span>{site.phoneCM}</span>
+              <div className="bg-green-500/20 text-green-400 p-1 rounded-md group-hover:bg-green-500 group-hover:text-white transition-all">
+                <WhatsAppIcon className="w-3 h-3" />
+              </div>
+              <span>{site.phoneCM || site.whatsapp}</span>
             </a>
-            <span className="hidden lg:inline text-white/30">|</span>
+
             <a
               href={`tel:${site.whatsapp.replace(/\s/g, '')}`}
-              className="hidden lg:flex items-center gap-1.5 hover:text-white/80 transition-colors"
+              className="hidden sm:flex items-center gap-1.5 hover:text-white transition-colors group"
             >
+              <Phone className="w-3.5 h-3.5 text-gray-500 group-hover:text-brand-400 transition-colors" />
               <span>{site.whatsapp}</span>
             </a>
-            <span className="hidden md:inline text-white/30">|</span>
+
             <a
               href={`mailto:${site.email}`}
-              className="hidden md:flex items-center gap-1.5 hover:text-white/80 transition-colors"
+              className="hidden lg:flex items-center gap-1.5 hover:text-white transition-colors group"
             >
+              <Mail className="w-3.5 h-3.5 text-gray-500 group-hover:text-brand-400 transition-colors" />
               <span>{site.email}</span>
             </a>
           </div>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <span className="hidden sm:inline text-white/70 text-[11px]">Suivez-nous</span>
+
+          {/* Partie Droite : Réseaux sociaux */}
+          <div className="flex items-center gap-3 sm:gap-4">
+            <span className="hidden sm:inline text-gray-500 text-[11px] uppercase tracking-wider">
+              Suivez-nous
+            </span>
             <div className="flex items-center gap-1.5">
               {socials.map((s) => (
                 <a
                   key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#" // Pas de lien pour l'instant
+                  onClick={(e) => e.preventDefault()} // Empêche de remonter en haut de page
                   aria-label={s.label}
-                  className="w-6 h-6 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors"
+                  className="group relative w-7 h-7 rounded-lg bg-gray-800 border border-gray-700 hover:border-brand-500 hover:bg-brand-500/10 flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5"
                 >
-                  <SocialIcon icon={s.icon} />
+                  <SocialIcon 
+                    icon={s.icon} 
+                    className="w-3.5 h-3.5 text-gray-400 group-hover:text-brand-400 transition-colors" 
+                  />
                 </a>
               ))}
             </div>
           </div>
+          
         </div>
       </div>
     </div>
