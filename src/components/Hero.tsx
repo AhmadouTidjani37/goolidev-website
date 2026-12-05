@@ -23,9 +23,9 @@ export function Hero() {
                  Cyber café · Clients partout à Touboro !
                 </p>
                 <h3 className="font-bold text-gray-900 text-hero">
-                  <span className="block">Votre partenaire digital pour Cyber Café, Saisie et Imprimerie</span>
+                  <span className="block">Votre partenaire digital pour</span>
                   <span className="block bg-gradient-to-r from-accent via-brand-500 to-brand-600 bg-clip-text text-transparent">
-                  Création de sites web et Applications, affiches publicitaires (Guide digital) à votre budget.
+                  Saisie, imprimerie, création de sites web et Applications, affiches publicitaires (Guide digital) à votre budget.
                   </span>
                 </h3>
                 <p className="text-gray-700 text-body max-w-xl">
