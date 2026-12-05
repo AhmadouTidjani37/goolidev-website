@@ -20,12 +20,12 @@ export function Hero() {
               <div className="space-y-5 md:space-y-6">
                 <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs md:text-sm font-medium text-brand-600 shadow-sm">
                   <span className="h-2 w-2 rounded-full bg-whatsapp" />
-                  Studio web &amp; mobile · Clients partout dans le monde
+                 Cyber café &amp; mobile · Clients partout à Touboro !
                 </p>
                 <h1 className="font-bold text-gray-900 text-hero">
-                  <span className="block">Cyber café,dev web apps mobiles</span>
+                  <span className="block">Cyber café, solutions informatiques</span>
                   <span className="block bg-gradient-to-r from-accent via-brand-500 to-brand-600 bg-clip-text text-transparent">
-                    et logiciels sur mesure
+                   Applications, iA, site web, bureautique !
                   </span>
                 </h1>
                 <p className="text-gray-700 text-body max-w-xl">
