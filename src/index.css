@@ -95,3 +95,18 @@ body {
 .animate-fade-slide {
   animation: fadeSlide 12s infinite;
 }
+/* Animation pour le carrousel des technologies */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
