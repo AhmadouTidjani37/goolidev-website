@@ -2,7 +2,7 @@ import type { NavItem, SocialLink } from '../types';
 
 export const site = {
   name: 'GooliDev',
-  tagline: 'Studio web & mobile',
+  tagline: 'Agence digitale',
   domain: 'goolidev.com',
   url: 'https://goolidev.com',
   email: 'contact@goolidev.com',
