@@ -3,7 +3,7 @@ import { site } from '../data/site';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
 
 const slides = [
-  { type: 'web',    src: '/rme.png', alt: 'Projet GooliDev 1' },
+  { type: 'web',    src: '/rme.webp', alt: 'Projet GooliDev 1' },
   { type: 'web',    src: '/goolidev_full_stack_portrait.webp', alt: 'Projet GooliDev 2' },
   { type: 'mobile', src: '/iut3.webp', alt: 'Projet GooliDev 3' },
   { type: 'web',    src: '/pub4.webp', alt: 'Projet GooliDev 4' },
