@@ -23,7 +23,7 @@ export function Hero() {
                  Cyber Café · Saisie · Imprimerie · Design . Développement Web & Mobile
                 </p>
                 <h3 className="font-bold text-gray-900 text-hero">
-                  <span className="block">Des solutions numériques simples pour votre business.</span>
+                  <span className="block">Des solutions numériques pour votre business.</span>
                   <span className="block bg-gradient-to-r from-accent via-brand-500 to-brand-600 bg-clip-text text-transparent">
                   Solutions digitales basée au cameroun.
                   </span>
