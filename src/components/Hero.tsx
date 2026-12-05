@@ -11,8 +11,8 @@ const slides = [
 
 export function Hero() {
   return (
-    // pt-32 (128px) pour compenser la hauteur du menu flottant + un peu d'air
-    <section id="section-accueil" className="scroll-target relative overflow-hidden bg-gray-50 pt-32 pb-16 lg:pt-40 lg:pb-24">
+    // pt-24 md:pt-28 lg:pt-32 ajuste l'espace parfaitement
+    <section id="section-accueil" className="scroll-target relative overflow-hidden bg-gray-50 pt-24 md:pt-28 lg:pt-32 pb-16 lg:pb-24">
       
       {/* 1. Fond décoratif (Grille et halos lumineux) */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
@@ -25,7 +25,7 @@ export function Hero() {
           {/* — Colonne Texte — */}
           <div className="space-y-8">
             {/* Badge animé */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-gray-200 text-brand-600 text-xs md:text-sm font-semibold shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-600 text-xs md:text-sm font-semibold">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-500"></span>
@@ -68,7 +68,7 @@ export function Hero() {
             </div>
 
             {/* Preuves sociales (Statistiques) */}
-            <div className="flex items-center gap-6 pt-4 border-t border-gray-200">
+            <div className="flex items-center gap-6 pt-4 border-t border-gray-100">
               <div className="flex -space-x-3">
                 {[1, 2, 3, 4].map((i) => (
                   <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center overflow-hidden">
@@ -89,7 +89,7 @@ export function Hero() {
           </div>
 
           {/* — Colonne Visuelle (Mockup animé) — */}
-          <div className="relative w-full max-w-lg mx-auto lg:max-w-none perspective-1000 mt-10 lg:mt-0">
+          <div className="relative w-full max-w-lg mx-auto lg:max-w-none perspective-1000">
             
             {/* Lueur derrière le mockup */}
             <div className="absolute inset-0 bg-gradient-to-tr from-brand-400 to-accent opacity-20 blur-3xl rounded-full scale-90"></div>

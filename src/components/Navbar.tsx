@@ -20,25 +20,25 @@ export function Navbar() {
 
   return (
     <>
-      <div className={`sticky top-0 z-50 w-full transition-all duration-500 ${scrolled ? 'pt-3' : 'pt-5'}`}>
+      {/* top-0 fixe le menu tout en haut. Le pt-4 gère l'espace initial avant le scroll */}
+      <div className={`sticky top-0 z-50 w-full transition-all duration-500 ${scrolled ? 'pt-2' : 'pt-4'}`}>
         
-        {/* On agrandit un peu le conteneur max-w pour laisser plus de place */}
         <div className="mx-auto max-w-[1350px] px-4 sm:px-6">
           <nav
-            className={`relative flex items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 ${
+            className={`relative flex items-center justify-between rounded-full px-4 py-2 transition-all duration-500 ${
               scrolled
                 ? 'bg-white/80 backdrop-blur-xl border border-gray-200/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)]'
                 : 'bg-white border border-transparent shadow-sm'
             }`}
           >
-            {/* Logo - Taille fixe pour ne pas bouger */}
+            {/* Logo */}
             <a className="flex items-center gap-3 group pl-2 shrink-0" href="#section-accueil">
-              <div className="relative w-9 h-9 transition-transform duration-500 group-hover:rotate-[15deg]">
+              <div className="relative w-8 h-8 transition-transform duration-500 group-hover:rotate-[15deg]">
                 <img alt={site.name} className="object-contain absolute inset-0 w-full h-full" src={site.logo} />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="text-base font-extrabold text-gray-900 tracking-tight">{site.name}</span>
-                <span className="text-[10px] font-bold text-brand-500 uppercase tracking-widest mt-1">Agence Digitale</span>
+                <span className="text-sm font-extrabold text-gray-900 tracking-tight">{site.name}</span>
+                <span className="text-[9px] font-bold text-brand-500 uppercase tracking-widest mt-0.5">Agence Digitale</span>
               </div>
             </a>
 
@@ -47,10 +47,9 @@ export function Navbar() {
               {navItems.map((item) => (
                 <a
                   key={item.label}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-full text-[13px] xl:text-sm font-semibold text-gray-600 hover:text-brand-600 hover:bg-white hover:shadow-sm transition-all duration-300 whitespace-nowrap"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] xl:text-sm font-semibold text-gray-600 hover:text-brand-600 hover:bg-white hover:shadow-sm transition-all duration-300 whitespace-nowrap"
                   href={item.href}
                 >
-                  {/* Les icônes ne s'affichent que sur les très grands écrans pour gagner de la place */}
                   <span className="hidden xl:block">{getIcon(item.label)}</span>
                   {item.label}
                 </a>
@@ -61,7 +60,7 @@ export function Navbar() {
             <div className="hidden lg:flex items-center gap-3 pr-1 shrink-0">
               <a
                 href="#section-contact"
-                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gray-900 px-5 py-2.5 text-[13px] xl:text-sm font-bold text-white transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
+                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gray-900 px-5 py-2 text-[13px] xl:text-sm font-bold text-white transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-brand-500 to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                 <span className="relative z-10 flex items-center gap-2">
@@ -75,7 +74,7 @@ export function Navbar() {
             <button
               aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
               onClick={() => setOpen((v) => !v)}
-              className="lg:hidden relative z-[60] p-2.5 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors shrink-0"
+              className="lg:hidden relative z-[60] p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors shrink-0"
             >
               {open ? <X className="w-5 h-5 text-gray-900" /> : <Menu className="w-5 h-5 text-gray-900" />}
             </button>
@@ -95,7 +94,7 @@ export function Navbar() {
               key={item.label}
               href={item.href}
               onClick={() => setOpen(false)}
-              className={`flex items-center gap-4 text-2xl font-bold text-gray-800 hover:text-brand-500 transition-all duration-500 w-full justify-center ${
+              className={`flex items-center gap-4 text-xl font-bold text-gray-800 hover:text-brand-500 transition-all duration-500 w-full justify-center ${
                 open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
               }`}
               style={{ transitionDelay: `${i * 50}ms` }}
@@ -107,7 +106,7 @@ export function Navbar() {
           <a
             href="#section-contact"
             onClick={() => setOpen(false)}
-            className={`mt-8 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-brand-500 to-accent px-6 py-4 text-lg font-bold text-white shadow-xl shadow-brand-500/30 transition-all duration-500 ${
+            className={`mt-8 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-brand-500 to-accent px-6 py-3 text-base font-bold text-white shadow-xl shadow-brand-500/30 transition-all duration-500 ${
               open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
             }`}
             style={{ transitionDelay: `${navItems.length * 50}ms` }}
