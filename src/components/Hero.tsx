@@ -11,8 +11,12 @@ const slides = [
 
 export function Hero() {
   return (
-    // pt-24 md:pt-28 lg:pt-32 ajuste l'espace parfaitement
-    <section id="section-accueil" className="scroll-target relative overflow-hidden bg-gray-50 pt-24 md:pt-28 lg:pt-32 pb-16 lg:pb-24">
+    // On ajoute les classes rounded-t-[30%] pour les coins supérieurs
+    <section 
+      id="section-accueil" 
+      className="scroll-target relative overflow-hidden bg-gray-50 rounded-t-[30%] pt-24 md:pt-28 lg:pt-32 pb-16 lg:pb-24"
+    >
+      {/* ... le reste de ton code reste identique ... */}
       
       {/* 1. Fond décoratif (Grille et halos lumineux) */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
