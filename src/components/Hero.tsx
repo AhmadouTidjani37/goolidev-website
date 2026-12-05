@@ -20,12 +20,12 @@ export function Hero() {
               <div className="space-y-5 md:space-y-6">
                 <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs md:text-sm font-medium text-brand-600 shadow-sm">
                   <span className="h-2 w-2 rounded-full bg-whatsapp" />
-                 Cyber café · Clients partout à Touboro !
+                 Agence Digital partout au cameroun !
                 </p>
                 <h3 className="font-bold text-gray-900 text-hero">
-                  <span className="block">Votre partenaire digital pour</span>
+                  <span className="block">GooliDev - Sites web, apps mobiles et SaaS au Cameroun</span>
                   <span className="block bg-gradient-to-r from-accent via-brand-500 to-brand-600 bg-clip-text text-transparent">
-                  Saisie, imprimerie, création de sites web et Applis à votre budget.
+                  Solutions digitales basée au cameroun.
                   </span>
                 </h3>
                 <p className="text-gray-700 text-body max-w-xl">
