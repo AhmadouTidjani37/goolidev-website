@@ -1,0 +1,25 @@
+{
+  "files": {
+    "main.js": "/static/js/main.4c08238b.js",
+    "static/js/986.443cd3f4.chunk.js": "/static/js/986.443cd3f4.chunk.js",
+    "static/js/572.17349b93.chunk.js": "/static/js/572.17349b93.chunk.js",
+    "static/js/412.5f177f25.chunk.js": "/static/js/412.5f177f25.chunk.js",
+    "static/js/453.31ae6b31.chunk.js": "/static/js/453.31ae6b31.chunk.js",
+    "static/media/goolidev_logo.png": "/static/media/goolidev_logo.42e2b6d5d697c0e64495.png",
+    "static/media/camertool.jpeg": "/static/media/camertool.fdb89a5ddbe179b2d0dd.jpeg",
+    "static/media/toutou.jpg": "/static/media/toutou.204504c9b4b197841eec.jpg",
+    "static/media/propos.jpg": "/static/media/propos.240d1f9229e76e36cde9.jpg",
+    "static/media/ceo.jpg": "/static/media/ceo.1635650243c90a8fb84f.jpg",
+    "static/media/bich.jpg": "/static/media/bich.4d8e9347d7756423428a.jpg",
+    "static/media/rme.png": "/static/media/rme.74b4cd74e758bb0d02a9.png",
+    "index.html": "/index.html",
+    "main.4c08238b.js.map": "/static/js/main.4c08238b.js.map",
+    "986.443cd3f4.chunk.js.map": "/static/js/986.443cd3f4.chunk.js.map",
+    "572.17349b93.chunk.js.map": "/static/js/572.17349b93.chunk.js.map",
+    "412.5f177f25.chunk.js.map": "/static/js/412.5f177f25.chunk.js.map",
+    "453.31ae6b31.chunk.js.map": "/static/js/453.31ae6b31.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/js/main.4c08238b.js"
+  ]
+}
