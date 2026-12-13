@@ -1,7 +1,17 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Code2, MonitorSmartphone } from 'lucide-react';
 
 export function APropos() {
+  // Mise à jour du titre et de la description pour Google
+  useEffect(() => {
+    document.title = "À propos de GooliDev | Agence Digitale à Touboro";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', "Découvrez GooliDev, votre agence digitale à Touboro. Nous accompagnons les commerces locaux, cyber cafés et imprimeries dans leur transition numérique.");
+    }
+  }, []);
+
   return (
     <div className="pt-32 pb-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -44,24 +54,13 @@ export function APropos() {
           </div>
         </div>
 
-        {/* Images (Les fameux fichiers webp) */}
+        {/* Images */}
         <div className="relative h-[500px] lg:h-[600px] w-full">
-          {/* Image 1 : Full Stack (En arrière-plan) */}
           <div className="absolute top-0 right-0 w-4/5 h-4/5 rounded-3xl overflow-hidden shadow-2xl border-4 border-white z-10 transform rotate-2 hover:rotate-0 transition-transform duration-500">
-            <img 
-              src="/goolidev_full_stack_portrait.webp" 
-              alt="GooliDev Full Stack Developer" 
-              className="w-full h-full object-cover"
-            />
+            <img src="/goolidev_full_stack_portrait.webp" alt="GooliDev Full Stack Developer" className="w-full h-full object-cover" />
           </div>
-
-          {/* Image 2 : Pub 4 (Au premier plan) */}
           <div className="absolute bottom-0 left-0 w-3/5 h-3/5 rounded-3xl overflow-hidden shadow-2xl border-4 border-white z-20 transform -rotate-3 hover:rotate-0 transition-transform duration-500">
-            <img 
-              src="/pub4.webp" 
-              alt="Création publicitaire GooliDev" 
-              className="w-full h-full object-cover"
-            />
+            <img src="/pub4.webp" alt="Création publicitaire GooliDev" className="w-full h-full object-cover" />
           </div>
         </div>
       </div>
@@ -71,29 +70,22 @@ export function APropos() {
         <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">Pourquoi nous choisir ?</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="flex flex-col items-center text-center">
-            <div className="bg-green-100 text-green-600 p-3 rounded-full mb-4">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
+            <div className="bg-green-100 text-green-600 p-3 rounded-full mb-4"><CheckCircle2 className="w-6 h-6" /></div>
             <h3 className="font-bold text-gray-900 mb-2">Proximité</h3>
             <p className="text-sm text-gray-600">Nous comprenons les réalités locales et parlons votre langage.</p>
           </div>
           <div className="flex flex-col items-center text-center">
-            <div className="bg-green-100 text-green-600 p-3 rounded-full mb-4">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
+            <div className="bg-green-100 text-green-600 p-3 rounded-full mb-4"><CheckCircle2 className="w-6 h-6" /></div>
             <h3 className="font-bold text-gray-900 mb-2">Rapidité</h3>
             <p className="text-sm text-gray-600">Livraison de vos projets dans les délais convenus, sans stress.</p>
           </div>
           <div className="flex flex-col items-center text-center">
-            <div className="bg-green-100 text-green-600 p-3 rounded-full mb-4">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
+            <div className="bg-green-100 text-green-600 p-3 rounded-full mb-4"><CheckCircle2 className="w-6 h-6" /></div>
             <h3 className="font-bold text-gray-900 mb-2">Accompagnement</h3>
             <p className="text-sm text-gray-600">Nous restons disponibles même après la mise en ligne de votre projet.</p>
           </div>
         </div>
       </div>
-
     </div>
   );
 }

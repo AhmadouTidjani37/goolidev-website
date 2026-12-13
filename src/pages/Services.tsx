@@ -1,9 +1,19 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Sparkles, Code, Megaphone } from 'lucide-react';
 import { Services } from '../components/Services';
-import { Offres } from '../components/MotionDemo'; // Assure-toi que le composant Offres y est bien exporté
+import { Offres } from '../components/MotionDemo';
 
 export function ServicesPage() {
+  // Mise à jour du titre et de la description pour Google
+  useEffect(() => {
+    document.title = "Nos Services & Tarifs | GooliDev";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', "Découvrez les services GooliDev : création de sites web, design graphique, intelligence artificielle, montage vidéo et saisie bureautique à Touboro.");
+    }
+  }, []);
+
   return (
     <div className="pt-24 pb-10 bg-gray-50/50">
       
@@ -47,26 +57,16 @@ export function ServicesPage() {
 
             {/* Le duo d'images (Full Stack & Pub) */}
             <div className="relative h-[350px] md:h-[450px] w-full mt-8 lg:mt-0">
-              {/* Image Code / Full Stack */}
               <div className="absolute top-0 right-0 w-3/4 h-[80%] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 z-10 transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                <img 
-                  src="/goolidev_full_stack_portrait.webp" 
-                  alt="Développement Full Stack" 
-                  className="w-full h-full object-cover"
-                />
+                <img src="/goolidev_full_stack_portrait.webp" alt="Développement Full Stack" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                 <div className="absolute bottom-4 left-4">
                   <span className="bg-cyan-500 text-white text-xs font-bold px-3 py-1 rounded-full">Web & Mobile</span>
                 </div>
               </div>
 
-              {/* Image Design / Pub */}
               <div className="absolute bottom-0 left-0 w-2/3 h-[70%] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 z-20 transform -rotate-3 hover:rotate-0 transition-transform duration-500">
-                <img 
-                  src="/pub4.webp" 
-                  alt="Création publicitaire" 
-                  className="w-full h-full object-cover"
-                />
+                <img src="/pub4.webp" alt="Création publicitaire" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                 <div className="absolute bottom-4 left-4">
                   <span className="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full">Design & Pub</span>
@@ -78,15 +78,9 @@ export function ServicesPage() {
         </div>
       </div>
 
-      {/* 2. Les composants existants (Services & Tarifs) */}
-      <div className="bg-white">
-        <Services />
-      </div>
-      
-      <div className="bg-white">
-        <Offres />
-      </div>
-      
+      {/* 2. Les composants existants */}
+      <div className="bg-white"><Services /></div>
+      <div className="bg-white"><Offres /></div>
     </div>
   );
 }
