@@ -1,12 +1,12 @@
 import type { Project } from '../types';
 
 export const projects: Project[] = [
-  {
+{
     id: 'iut-family',
     category: 'Application mobile éducative',
     location: 'Ngaoundéré, Cameroun',
     title: 'IUT Family',
-    description: "Une application éducative pensée pour les étudiants de l'IUT. Elle centralise les emplois du temps, les annonces de la scolarité et permet aux étudiants de partager des ressources.",
+    description: "Une application éducative pensée pour les étudiants de l'IUT. Elle centralise les emplois du temps, les annonces de la scolarité et permet aux étudiants de partager des ressources pédagogiques.",
     features: [
       'Emplois du temps dynamiques',
       'Partage de cours et annales',
@@ -21,12 +21,9 @@ export const projects: Project[] = [
       { name: 'Express', icon: '/tech/express.svg' },
       { name: 'MongoDB', icon: '/tech/mongodb.svg' },
     ],
-    image: '/iut3.webp', // L'image que tu as fournie
+    image: '/iut3.webp',
+    type: 'mobile', 
   },
   
-  // (Garde tes autres projets en dessous si tu en as, comme Eslyn ou Hamal Farms)
-  // {
-  //   id: 'eslyn',
-  //   ...
-  // }
+  
 ];
