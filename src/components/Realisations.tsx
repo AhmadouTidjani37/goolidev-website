@@ -1,4 +1,4 @@
-import { MapPin, Smartphone } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { projects } from '../data/projects';
 
 export function Realisations() {
@@ -26,41 +26,19 @@ export function Realisations() {
                 className="group relative overflow-hidden rounded-3xl bg-white border border-brand-500/10 shadow-xl p-5 sm:p-8 lg:p-10"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                  
-                  {/* Zone Image */}
-                  <div className="w-full flex justify-center">
-                    {p.type === 'mobile' ? (
-                      // Cadre pour Téléphone (Mobile)
-                      <div className="relative w-full max-w-[280px] aspect-[9/19] rounded-[2.5rem] overflow-hidden bg-gray-900 shadow-2xl border-[6px] border-gray-800">
-                        {/* Encoche du téléphone */}
-                        <div className="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-5 bg-black rounded-full z-10" />
-                        <img
-                          alt={`Aperçu de ${p.title}`}
-                          loading="lazy"
-                          decoding="async"
-                          // object-contain permet de voir l'image en entier sans la couper
-                          className="object-contain w-full h-full bg-gray-50 transition-transform duration-500 group-hover:scale-[1.02]"
-                          src={p.image}
-                        />
-                      </div>
-                    ) : (
-                      // Cadre pour Ordinateur (Web)
-                      <div className="w-full">
-                        <div className="relative w-full aspect-[16/10] rounded-xl md:rounded-2xl overflow-hidden bg-[#e6eef6] shadow-xl border-[3px] md:border-4 border-gray-800">
-                          <img
-                            alt={`Aperçu de ${p.title}`}
-                            loading="lazy"
-                            decoding="async"
-                            className="object-cover object-top absolute inset-0 w-full h-full transition-transform duration-500 group-hover:scale-[1.03]"
-                            src={p.image}
-                          />
-                        </div>
-                        <div className="mx-auto h-2.5 md:h-3 w-[70%] bg-gradient-to-b from-gray-700 to-gray-900 rounded-b-2xl" />
-                      </div>
-                    )}
+                  <div className="w-full">
+                    <div className="relative w-full aspect-[16/10] rounded-xl md:rounded-2xl overflow-hidden bg-[#e6eef6] shadow-xl border-[3px] md:border-4 border-gray-800">
+                      <img
+                        alt={`Aperçu de ${p.title}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="object-cover object-top absolute inset-0 w-full h-full transition-transform duration-500 group-hover:scale-[1.03]"
+                        src={p.image}
+                      />
+                    </div>
+                    <div className="mx-auto h-2.5 md:h-3 w-[70%] bg-gradient-to-b from-gray-700 to-gray-900 rounded-b-2xl" />
                   </div>
 
-                  {/* Contenu texte */}
                   <div>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm text-gray-500">
                       <span className="font-semibold uppercase tracking-wider text-brand-500">
