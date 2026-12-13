@@ -26,19 +26,39 @@ export function Realisations() {
                 className="group relative overflow-hidden rounded-3xl bg-white border border-brand-500/10 shadow-xl p-5 sm:p-8 lg:p-10"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                  <div className="w-full">
-                    <div className="relative w-full aspect-[16/10] rounded-xl md:rounded-2xl overflow-hidden bg-[#e6eef6] shadow-xl border-[3px] md:border-4 border-gray-800">
-                      <img
-                        alt={`Aperçu de ${p.title}`}
-                        loading="lazy"
-                        decoding="async"
-                        className="object-cover object-top absolute inset-0 w-full h-full transition-transform duration-500 group-hover:scale-[1.03]"
-                        src={p.image}
-                      />
-                    </div>
-                    <div className="mx-auto h-2.5 md:h-3 w-[70%] bg-gradient-to-b from-gray-700 to-gray-900 rounded-b-2xl" />
+                  
+                  {/* Zone Image */}
+                  <div className="w-full flex justify-center items-center py-4">
+                    {p.type === 'mobile' ? (
+                      // CADRE TÉLÉPHONE (Identique au Hero)
+                      <div className="relative h-[450px] md:h-[550px] aspect-[9/19] rounded-[2.5rem] overflow-hidden bg-white shadow-2xl border-[8px] border-gray-900 z-20">
+                        <img
+                          alt={`Aperçu de ${p.title}`}
+                          className="object-contain object-top absolute inset-0 w-full h-full bg-gray-50"
+                          src={p.image}
+                          loading="lazy"
+                        />
+                        {/* Encoche */}
+                        <div className="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-5 bg-black rounded-full z-30" />
+                      </div>
+                    ) : (
+                      // CADRE WEB (Ordinateur)
+                      <div className="w-full max-w-lg">
+                        <div className="relative w-full aspect-[16/10] rounded-xl md:rounded-2xl overflow-hidden bg-white shadow-xl border-[3px] md:border-4 border-gray-800">
+                          <img
+                            alt={`Aperçu de ${p.title}`}
+                            loading="lazy"
+                            decoding="async"
+                            className="object-cover object-top absolute inset-0 w-full h-full transition-transform duration-500 group-hover:scale-[1.03]"
+                            src={p.image}
+                          />
+                        </div>
+                        <div className="mx-auto h-2.5 md:h-3 w-[70%] bg-gradient-to-b from-gray-700 to-gray-900 rounded-b-2xl" />
+                      </div>
+                    )}
                   </div>
 
+                  {/* Contenu texte */}
                   <div>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm text-gray-500">
                       <span className="font-semibold uppercase tracking-wider text-brand-500">
