@@ -1,8 +1,11 @@
-export interface Tech { name: string; icon: string; }
+export interface Tech {
+  name: string;
+  icon: string;
+}
 
 export interface Service {
   id: string;
-  icon: 'globe' | 'layout' | 'smartphone' | 'pen' | 'printer' | 'bot' | 'video' | 'megaphone'; // <-- Mis à jour
+  icon: 'globe' | 'layout' | 'smartphone' | 'pen' | 'printer' | 'bot' | 'video' | 'megaphone';
   title: string;
   description: string;
   image: string;
@@ -21,8 +24,22 @@ export interface Project {
   techs: Tech[];
   image: string;
   link?: string;
+  type?: string; // <-- C'est la ligne qui manquait
 }
 
-export interface MethodStep { number: string; title: string; description: string; }
-export interface NavItem { label: string; href: string; }
-export interface SocialLink { label: string; href: string; icon: 'facebook' | 'linkedin' | 'instagram'; }
+export interface MethodStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  icon: 'facebook' | 'linkedin' | 'instagram';
+}
