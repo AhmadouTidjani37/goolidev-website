@@ -2,17 +2,16 @@ import type { Project } from '../types';
 
 export const projects: Project[] = [
   {
-    id: 'proxiventa',
-    category: 'Application mobile Android & iOS',
-    location: 'Cameroun · Guinée équatoriale',
-    title: 'ProxiVenta',
-    description:
-      'Petites annonces entre voisins : les annonces sont classées par distance et l’acheteur discute directement avec le vendeur.',
+    id: 'iut-family',
+    category: 'Application mobile éducative',
+    location: 'Ngaoundéré, Cameroun',
+    title: 'IUT Family',
+    description: "Une application éducative pensée pour les étudiants de l'IUT. Elle centralise les emplois du temps, les annonces de la scolarité et permet aux étudiants de partager des ressources.",
     features: [
-      'Annonces géolocalisées et carte des quartiers',
-      'Messagerie en temps réel et notifications push',
-      'Connexion Google, interface en français, anglais et espagnol',
-      'Back-office d’administration et site vitrine',
+      'Emplois du temps dynamiques',
+      'Partage de cours et annales',
+      'Notifications pour les annonces',
+      'Profil étudiant personnalisé'
     ],
     techs: [
       { name: 'Flutter', icon: '/tech/flutter.svg' },
@@ -21,10 +20,13 @@ export const projects: Project[] = [
       { name: 'Node.js', icon: '/tech/nodejs.svg' },
       { name: 'Express', icon: '/tech/express.svg' },
       { name: 'MongoDB', icon: '/tech/mongodb.svg' },
-      { name: 'Redis', icon: '/tech/redis.svg' },
-      { name: 'Socket.io', icon: '/tech/socket.io.svg' },
     ],
-    image: '/projets/proxiventa.webp',
+    image: '/iut3.webp', // L'image que tu as fournie
   },
   
+  // (Garde tes autres projets en dessous si tu en as, comme Eslyn ou Hamal Farms)
+  // {
+  //   id: 'eslyn',
+  //   ...
+  // }
 ];
