@@ -1,62 +1,30 @@
-import { techStack } from '../data/techs';
+/** Bandeau défilant des métiers GooliDev (sans logos de technologies). */
+const ROW1 = ['Sites web', 'Applications mobiles', 'E-commerce', 'Design graphique', 'Identité visuelle'];
+const ROW2 = ['Montage vidéo', 'Intelligence artificielle', 'Publicité en ligne', 'Saisie & mise en page', 'Impression'];
+
+function Row({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
+  const all = [...items, ...items, ...items, ...items];
+  return (
+    <div className="overflow-hidden">
+      <ul className={`${reverse ? 'animate-marquee-rev' : 'animate-marquee'} items-center`}>
+        {all.map((t, i) => (
+          <li key={`${t}-${i}`} className="flex items-center whitespace-nowrap">
+            <span className={`px-6 font-display text-4xl font-semibold md:px-10 md:text-6xl ${i % 2 ? 'text-outline' : 'text-white/90'}`}>{t}</span>
+            <span className="h-2 w-2 rotate-45 bg-neon/70" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function TechStack() {
-  // On duplique le tableau pour créer un effet de boucle infinie sans coupure
-  const duplicatedTechs = [...techStack, ...techStack];
-
   return (
-    <section
-      aria-labelledby="stack-title"
-      className="relative bg-white border-y border-gray-100 py-10 md:py-14 overflow-hidden"
-    >
-      <div className="mx-auto max-w-[1780px] px-4 sm:px-6 lg:px-8 mb-8">
-        <p id="stack-title" className="text-center text-xs md:text-sm font-semibold uppercase tracking-widest text-brand-500">
-          Les outils et technologies que nous maîtrisons
-        </p>
-        <h2 className="text-center text-2xl font-bold text-gray-900 mt-2">
-          Des solutions digitales et bureautiques complètes
-        </h2>
-      </div>
-
-      {/* Conteneur du carrousel avec effet de fondu sur les côtés */}
-      <div className="relative w-full max-w-[1400px] mx-auto">
-        {/* Dégradés de fondu (gauche et droite) */}
-        <div className="absolute top-0 left-0 w-24 md:w-40 h-full bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute top-0 right-0 w-24 md:w-40 h-full bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
-
-        {/* Piste de défilement */}
-        <div className="overflow-hidden py-2">
-          <ul className="animate-marquee gap-4 md:gap-6 items-center">
-            {duplicatedTechs.map((t, index) => (
-              <li
-                key={`${t.name}-${index}`}
-                className="flex items-center gap-3 px-4 py-2.5 bg-gray-50 border border-gray-100 rounded-xl shadow-sm hover:shadow-md hover:border-brand-200 transition-all duration-300 group cursor-default"
-              >
-                <div className="w-8 h-8 flex items-center justify-center bg-white rounded-lg p-1.5 shadow-sm group-hover:scale-110 transition-transform duration-300">
-                  {t.icon ? (
-                    <img
-                      src={t.icon}
-                      alt={t.name}
-                      width={24}
-                      height={24}
-                      className="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                      loading="lazy"
-                    />
-                  ) : (
-                    // Fallback si pas d'icône (ex: Word, Excel, PDF)
-                    <span className="text-[10px] font-bold text-brand-500 bg-brand-50 w-full h-full flex items-center justify-center rounded-md">
-                      {t.name.substring(0, 2).toUpperCase()}
-                    </span>
-                  )}
-                </div>
-                <span className="text-sm md:text-base font-semibold text-gray-700 group-hover:text-brand-600 transition-colors whitespace-nowrap">
-                  {t.name}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+    <section aria-label="Nos métiers" className="relative space-y-5 overflow-hidden border-y border-white/[0.06] bg-ink-900 py-10 md:py-14">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-ink-900 to-transparent md:w-48" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-ink-900 to-transparent md:w-48" />
+      <Row items={ROW1} />
+      <Row items={ROW2} reverse />
     </section>
   );
 }

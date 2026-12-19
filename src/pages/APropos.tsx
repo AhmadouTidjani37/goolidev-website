@@ -1,89 +1,105 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Code2, MonitorSmartphone } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Reveal } from '../components/fx/Reveal';
+import { Tilt } from '../components/fx/Tilt';
+import { trackSpot } from '../components/fx/spotlight';
+
+const pillars = [
+  { t: 'Proximité', d: 'Nous comprenons les réalités locales et parlons votre langage.' },
+  { t: 'Rapidité', d: 'Vos projets sont livrés dans les délais convenus, sans stress.' },
+  { t: 'Accompagnement', d: 'Nous restons disponibles après la mise en ligne de votre projet.' },
+];
 
 export function APropos() {
-  // Mise à jour du titre et de la description pour Google
   useEffect(() => {
-    document.title = "À propos de GooliDev | Agence Digitale à Touboro";
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', "Découvrez GooliDev, votre agence digitale à Touboro. Nous accompagnons les commerces locaux, cyber cafés et imprimeries dans leur transition numérique.");
-    }
+    document.title = 'À propos de GooliDev | Agence digitale au Cameroun';
+    document.querySelector('meta[name="description"]')?.setAttribute(
+      'content',
+      'GooliDev accompagne les commerces, écoles, cyber cafés et imprimeries du Cameroun dans leur transformation numérique.'
+    );
   }, []);
 
   return (
-    <div className="pt-32 pb-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <Link to="/" className="inline-flex items-center gap-2 text-brand-500 font-semibold mb-10 hover:underline">
-        <ArrowLeft className="w-4 h-4" /> Retour à l'accueil
-      </Link>
-      
-      {/* En-tête */}
-      <div className="max-w-3xl mb-16">
-        <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 tracking-tight">
-          À propos de <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-accent">GooliDev</span>
-        </h1>
-        <p className="text-xl text-gray-600 leading-relaxed">
-          Basée à <strong>Touboro</strong>, GooliDev est une agence digitale dédiée à la transformation numérique des commerces locaux, cyber cafés et imprimeries au Cameroun.
-        </p>
-      </div>
+    <div className="relative overflow-hidden pb-28 pt-36 md:pt-44">
+      <div className="pointer-events-none absolute right-0 top-0 h-[600px] w-[800px] rounded-full bg-brand-500/15 blur-[130px]" />
+      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-6">
+        <Link to="/" className="mb-10 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-slate-400 transition hover:text-ion">
+          <ArrowLeft className="h-4 w-4" /> Accueil
+        </Link>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
-        {/* Texte */}
-        <div className="prose prose-lg text-gray-600 max-w-none">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Notre mission</h2>
-          <p className="mb-4">
-            Nous croyons que chaque entreprise, peu importe sa taille, mérite des outils numériques professionnels. C'est pourquoi nous proposons des services de saisie, de design, de création de sites web et d'applications mobiles à des prix adaptés au marché local.
+        <Reveal className="max-w-4xl">
+          <h1 className="text-hero font-semibold leading-[0.98] text-white">
+            À propos de <span className="text-gradient-anim">GooliDev.</span>
+          </h1>
+          <p className="mt-8 max-w-2xl text-body leading-relaxed text-slate-400">
+            Basée dans le Nord du Cameroun, GooliDev est une agence digitale dédiée à la transformation numérique des commerces,
+            écoles, cyber cafés et imprimeries.
           </p>
-          <p className="mb-8">
-            Que vous ayez besoin d'une affiche publicitaire, d'un site vitrine pour attirer plus de clients, ou d'une application mobile pour gérer vos activités, nous mettons notre expertise technique au service de votre croissance.
-          </p>
+        </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
-            <div className="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm">
-              <Code2 className="w-8 h-8 text-brand-500 mb-4" />
-              <h3 className="font-bold text-gray-900 mb-2">Expertise Full Stack</h3>
-              <p className="text-sm text-gray-500">Nous maîtrisons l'ensemble de la chaîne de création, du design à la mise en ligne.</p>
+        <div className="mt-20 grid items-center gap-16 lg:grid-cols-2">
+          <Reveal>
+            <p className="mb-5 font-mono text-xs uppercase tracking-[0.25em] text-ion">Notre mission</p>
+            <div className="space-y-5 text-body leading-relaxed text-slate-300">
+              <p>
+                Chaque entreprise, quelle que soit sa taille, mérite des outils numériques professionnels. Nous proposons la saisie, le design,
+                la création de sites web et d'applications mobiles à des prix adaptés au marché local.
+              </p>
+              <p className="text-slate-400">
+                Une affiche publicitaire, un site vitrine pour attirer plus de clients ou une application pour gérer votre activité :
+                nous mettons notre savoir-faire technique au service de votre croissance.
+              </p>
             </div>
-            <div className="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm">
-              <MonitorSmartphone className="w-8 h-8 text-brand-500 mb-4" />
-              <h3 className="font-bold text-gray-900 mb-2">Solutions Multi-support</h3>
-              <p className="text-sm text-gray-500">Des sites web responsives et des applications mobiles natives pour Android et iOS.</p>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {[
+                { t: 'Du design à la mise en ligne', d: 'Toute la chaîne de création, sous un même toit.' },
+                { t: 'Web et mobile', d: 'Sites adaptés au téléphone et applications Android et iOS.' },
+              ].map((c) => (
+                <div key={c.t} className="glass rounded-2xl p-6">
+                  <h3 className="font-display text-lg font-semibold text-white">{c.t}</h3>
+                  <p className="mt-2 text-sm text-slate-400">{c.d}</p>
+                </div>
+              ))}
             </div>
-          </div>
+          </Reveal>
+
+          <Reveal delay={150} className="relative h-[480px] lg:h-[580px]">
+            <Tilt className="absolute right-0 top-0 h-[80%] w-4/5 rounded-3xl">
+              <div className="hud h-full overflow-hidden rounded-3xl border border-white/10">
+                <span className="hud-c hud-tl" /><span className="hud-c hud-br" />
+                <img src="/goolidev_full_stack_portrait.webp" alt="Développeur GooliDev" className="h-full w-full object-cover" />
+              </div>
+            </Tilt>
+            <Tilt className="absolute bottom-0 left-0 h-3/5 w-3/5 rounded-3xl">
+              <div className="h-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl">
+                <img src="/pub4.webp" alt="Création publicitaire GooliDev" className="h-full w-full object-cover" />
+              </div>
+            </Tilt>
+          </Reveal>
         </div>
 
-        {/* Images */}
-        <div className="relative h-[500px] lg:h-[600px] w-full">
-          <div className="absolute top-0 right-0 w-4/5 h-4/5 rounded-3xl overflow-hidden shadow-2xl border-4 border-white z-10 transform rotate-2 hover:rotate-0 transition-transform duration-500">
-            <img src="/goolidev_full_stack_portrait.webp" alt="GooliDev Full Stack Developer" className="w-full h-full object-cover" />
+        <div className="mt-28">
+          <Reveal>
+            <h2 className="text-section font-semibold text-white">Pourquoi nous choisir ?</h2>
+          </Reveal>
+          <div onPointerMove={trackSpot} className="spot-group mt-12 grid gap-4 md:grid-cols-3">
+            {pillars.map((p, i) => (
+              <Reveal key={p.t} delay={i * 100}>
+                <div className="spot h-full rounded-3xl p-8">
+                  <span className="font-mono text-xs text-ion">0{i + 1}</span>
+                  <h3 className="mt-8 font-display text-2xl font-semibold text-white">{p.t}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-400">{p.d}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
-          <div className="absolute bottom-0 left-0 w-3/5 h-3/5 rounded-3xl overflow-hidden shadow-2xl border-4 border-white z-20 transform -rotate-3 hover:rotate-0 transition-transform duration-500">
-            <img src="/pub4.webp" alt="Création publicitaire GooliDev" className="w-full h-full object-cover" />
-          </div>
-        </div>
-      </div>
-
-      {/* Section Pourquoi nous choisir */}
-      <div className="bg-gray-50 border border-gray-200 rounded-3xl p-8 md:p-12 shadow-sm">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">Pourquoi nous choisir ?</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="flex flex-col items-center text-center">
-            <div className="bg-green-100 text-green-600 p-3 rounded-full mb-4"><CheckCircle2 className="w-6 h-6" /></div>
-            <h3 className="font-bold text-gray-900 mb-2">Proximité</h3>
-            <p className="text-sm text-gray-600">Nous comprenons les réalités locales et parlons votre langage.</p>
-          </div>
-          <div className="flex flex-col items-center text-center">
-            <div className="bg-green-100 text-green-600 p-3 rounded-full mb-4"><CheckCircle2 className="w-6 h-6" /></div>
-            <h3 className="font-bold text-gray-900 mb-2">Rapidité</h3>
-            <p className="text-sm text-gray-600">Livraison de vos projets dans les délais convenus, sans stress.</p>
-          </div>
-          <div className="flex flex-col items-center text-center">
-            <div className="bg-green-100 text-green-600 p-3 rounded-full mb-4"><CheckCircle2 className="w-6 h-6" /></div>
-            <h3 className="font-bold text-gray-900 mb-2">Accompagnement</h3>
-            <p className="text-sm text-gray-600">Nous restons disponibles même après la mise en ligne de votre projet.</p>
-          </div>
+          <Reveal className="mt-14">
+            <Link to="/#section-contact" onClick={() => setTimeout(() => document.getElementById('section-contact')?.scrollIntoView({ behavior: 'smooth' }), 150)} className="btn-primary group inline-flex items-center gap-2 rounded-2xl px-7 py-4 font-semibold text-white">
+              Parlons de votre projet
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
         </div>
       </div>
     </div>

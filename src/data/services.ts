@@ -2,26 +2,6 @@ import type { Service } from '../types';
 
 export const services: Service[] = [
   {
-    id: 'bureautique',
-    icon: 'printer',
-    title: 'Saisie, Imprimerie & Cyber',
-    description: 'Saisie de mémoires, mise en page, impression, scan et plastification. Un service rapide et soigné.',
-    image: 'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=800&auto=format&fit=crop',
-    features: ['Saisie de thèses et rapports', 'Mise en page de CV', 'Impression & Scan'],
-    techs: [{ name: 'Word', icon: '/tech/word.svg' }, { name: 'Excel', icon: '/tech/excel.svg' }],
-    cta: { label: 'Demander une saisie', href: '#section-contact' },
-  },
-  {
-    id: 'design',
-    icon: 'pen',
-    title: 'Design Graphique & Flyers',
-    description: "Création de logos, affiches publicitaires, cartes de visite prêtes pour l'impression.",
-    image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=800&auto=format&fit=crop',
-    features: ['Logos & Chartes graphiques', 'Flyers & Affiches (A4, A3)', 'Cartes de visite'],
-    techs: [{ name: 'Photoshop', icon: '/tech/photoshop.svg' }, { name: 'Illustrator', icon: '/tech/illustrator.svg' }],
-    cta: { label: 'Commander un design', href: '#section-contact' },
-  },
-  {
     id: 'web',
     icon: 'globe',
     title: 'Sites Web & Vitrines',
@@ -40,6 +20,16 @@ export const services: Service[] = [
     features: ['Android et iOS', 'Connexion Google', 'Notifications push'],
     techs: [{ name: 'Flutter', icon: '/tech/flutter.svg' }, { name: 'React Native', icon: '/tech/react.svg' }],
     cta: { label: 'Discuter de mon app', href: '#section-contact' },
+  },
+  {
+    id: 'design',
+    icon: 'pen',
+    title: 'Design Graphique & Flyers',
+    description: "Création de logos, affiches publicitaires, cartes de visite prêtes pour l'impression.",
+    image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=800&auto=format&fit=crop',
+    features: ['Logos & Chartes graphiques', 'Flyers & Affiches (A4, A3)', 'Cartes de visite'],
+    techs: [{ name: 'Photoshop', icon: '/tech/photoshop.svg' }, { name: 'Illustrator', icon: '/tech/illustrator.svg' }],
+    cta: { label: 'Commander un design', href: '#section-contact' },
   },
   {
     id: 'ai',
@@ -70,5 +60,15 @@ export const services: Service[] = [
     features: ['Ciblage de clients locaux', 'Création de visuels de pub', 'Optimisation des résultats'],
     techs: [{ name: 'Facebook Ads', icon: '' }, { name: 'Google Ads', icon: '' }],
     cta: { label: 'Lancer ma publicité', href: '#section-contact' },
+  },
+  {
+    id: 'bureautique',
+    icon: 'printer',
+    title: 'Saisie, Imprimerie & Cyber',
+    description: 'Saisie de mémoires, mise en page, impression, scan et plastification. Un service rapide et soigné.',
+    image: 'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=800&auto=format&fit=crop',
+    features: ['Saisie de thèses et rapports', 'Mise en page de CV', 'Impression & Scan'],
+    techs: [{ name: 'Word', icon: '/tech/word.svg' }, { name: 'Excel', icon: '/tech/excel.svg' }],
+    cta: { label: 'Demander une saisie', href: '#section-contact' },
   },
 ];

@@ -1,178 +1,125 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ArrowRight, Home, Briefcase, Tag, Image as ImageIcon, Users } from 'lucide-react';
-import { site, navItems } from '../data/site';
+import { site, navItems, sectionIds } from '../data/site';
 import { useStickyNav } from '../hooks/useStickyNav';
+import { useScrollSpy } from '../hooks/useScrollSpy';
 
 export function Navbar() {
   const scrolled = useStickyNav();
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const active = useScrollSpy(sectionIds);
+  const onHome = location.pathname === '/';
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    setOpen(false); // Ferme le menu mobile si ouvert
-    
-    if (href.startsWith('#')) {
-      e.preventDefault();
-      if (location.pathname !== '/') {
-        navigate('/');
-        setTimeout(() => {
-          const element = document.querySelector(href);
-          if (element) element.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      } else {
-        const element = document.querySelector(href);
-        if (element) element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+  }, [open]);
 
-  const getIcon = (label: string) => {
-    switch (label.toLowerCase()) {
-      case 'accueil': return <Home className="w-4 h-4" />;
-      case 'nos services': return <Briefcase className="w-4 h-4" />;
-      case 'nos tarifs': return <Tag className="w-4 h-4" />;
-      case 'savoir-faire': return <ImageIcon className="w-4 h-4" />;
-      case 'qui sommes-nous ?': return <Users className="w-4 h-4" />;
-      default: return null;
-    }
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setOpen(false);
+    if (!href.startsWith('#')) return;
+    e.preventDefault();
+    const scroll = () => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    if (!onHome) { navigate('/'); setTimeout(scroll, 120); } else scroll();
   };
 
   return (
     <>
-      <div className={`sticky top-0 z-50 w-full transition-all duration-500 ${scrolled ? 'pt-2' : 'pt-4'}`}>
-        <div className="mx-auto max-w-[1350px] px-4 sm:px-6">
+      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? 'py-3' : 'py-5'}`}>
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
           <nav
-            className={`relative flex items-center justify-between rounded-full px-4 py-2 transition-all duration-500 ${
-              scrolled
-                ? 'bg-white/80 backdrop-blur-xl border border-gray-200/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)]'
-                : 'bg-white border border-transparent shadow-sm'
+            className={`flex items-center justify-between rounded-2xl px-3 py-2.5 transition-all duration-500 ${
+              scrolled ? 'glass shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]' : 'border border-transparent'
             }`}
           >
-            {/* Logo */}
-            <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-3 group pl-2 shrink-0">
-              <div className="relative w-8 h-8 transition-transform duration-500 group-hover:rotate-[15deg]">
-                <img alt={site.name} className="object-contain absolute inset-0 w-full h-full" src={site.logo} />
-              </div>
-              <div className="flex flex-col leading-none">
-                <span className="text-sm font-extrabold text-gray-900 tracking-tight">{site.name}</span>
-                <span className="text-[9px] font-bold text-brand-500 uppercase tracking-widest mt-0.5">Agence Digitale</span>
-              </div>
+            <Link to="/" onClick={() => setOpen(false)} className="group flex items-center gap-3 pl-1">
+              <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-white/95 p-1 shadow-[0_0_24px_-4px_rgba(56,189,248,0.7)]">
+                <img alt={site.name} src={site.logo} className="h-full w-full object-contain transition-transform duration-500 group-hover:rotate-[-8deg]" />
+              </span>
+              <span className="leading-none">
+                <span className="block font-display text-[17px] font-semibold tracking-tight text-white">{site.name}</span>
+                <span className="mt-1 block font-mono text-[9.5px] uppercase tracking-[0.22em] text-ion/80">Studio digital</span>
+              </span>
             </Link>
 
-            {/* Menu Desktop */}
-            <div className="hidden lg:flex items-center gap-1 bg-gray-50/50 p-1 rounded-full border border-gray-100 mx-4">
+            <ul className="hidden items-center gap-1 lg:flex">
               {navItems.map((item) => {
-                const isAnchor = item.href.startsWith('#');
-                const isActive = location.pathname === item.href;
-                
-                const linkClasses = `flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] xl:text-sm font-semibold transition-all duration-300 whitespace-nowrap ${
-                  isActive 
-                    ? 'bg-white text-brand-600 shadow-sm' 
-                    : 'text-gray-600 hover:text-brand-600 hover:bg-white hover:shadow-sm'
-                }`;
-
-                // Utilisation d'une condition claire pour éviter les erreurs TypeScript
-                return isAnchor ? (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={linkClasses}
-                  >
-                    <span className="hidden xl:block">{getIcon(item.label)}</span>
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link
-                    key={item.label}
-                    to={item.href}
-                    className={linkClasses}
-                  >
-                    <span className="hidden xl:block">{getIcon(item.label)}</span>
-                    {item.label}
-                  </Link>
+                const isActive = onHome && item.href === `#${active}`;
+                return (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      onClick={(e) => go(e, item.href)}
+                      className={`relative rounded-lg px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
+                        isActive ? 'text-white' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {item.label}
+                      <span
+                        className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-gradient-to-r from-neon to-transparent transition-transform duration-500 ${
+                          isActive ? 'scale-x-100' : 'scale-x-0'
+                        }`}
+                      />
+                    </a>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
 
-            {/* Bouton Devis */}
-            <div className="hidden lg:flex items-center gap-3 pr-1 shrink-0">
+            <div className="flex items-center gap-2">
               <a
                 href="#section-contact"
-                onClick={(e) => handleNavClick(e, '#section-contact')}
-                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gray-900 px-5 py-2 text-[13px] xl:text-sm font-bold text-white transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
+                onClick={(e) => go(e, '#section-contact')}
+                className="btn-primary hidden rounded-xl px-5 py-2.5 text-[13.5px] font-semibold text-white sm:inline-flex"
               >
-                <span className="absolute inset-0 bg-gradient-to-r from-brand-500 to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-                <span className="relative z-10 flex items-center gap-2">
-                  Devis gratuit
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </span>
+                Démarrer un projet
               </a>
+              <button
+                aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+                aria-expanded={open}
+                onClick={() => setOpen((v) => !v)}
+                className="relative z-[60] grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 lg:hidden"
+              >
+                <span className={`absolute h-px w-5 bg-white transition-all duration-300 ${open ? 'rotate-45' : '-translate-y-[4px]'}`} />
+                <span className={`absolute h-px w-5 bg-white transition-all duration-300 ${open ? '-rotate-45' : 'translate-y-[4px]'}`} />
+              </button>
             </div>
-
-            {/* Bouton Mobile */}
-            <button
-              aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-              onClick={() => setOpen((v) => !v)}
-              className="lg:hidden relative z-[60] p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors shrink-0"
-            >
-              {open ? <X className="w-5 h-5 text-gray-900" /> : <Menu className="w-5 h-5 text-gray-900" />}
-            </button>
           </nav>
         </div>
-      </div>
+      </header>
 
-      {/* Menu Mobile */}
+      {/* Menu mobile plein écran */}
       <div
-        className={`fixed inset-0 z-40 bg-white/95 backdrop-blur-2xl transition-all duration-500 lg:hidden flex flex-col justify-center items-center ${
-          open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        className={`fixed inset-0 z-40 flex flex-col bg-ink/95 backdrop-blur-2xl transition-all duration-500 lg:hidden ${
+          open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        <div className="flex flex-col items-center gap-6 w-full max-w-sm px-6">
-          {navItems.map((item, i) => {
-            const isAnchor = item.href.startsWith('#');
-
-            // Même logique pour le menu mobile
-            return isAnchor ? (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className={`flex items-center gap-4 text-xl font-bold text-gray-800 hover:text-brand-500 transition-all duration-500 w-full justify-center ${
-                  open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                }`}
-                style={{ transitionDelay: `${i * 50}ms` }}
-              >
-                {getIcon(item.label)}
-                {item.label}
-              </a>
-            ) : (
-              <Link
-                key={item.label}
-                to={item.href}
-                onClick={() => setOpen(false)}
-                className={`flex items-center gap-4 text-xl font-bold text-gray-800 hover:text-brand-500 transition-all duration-500 w-full justify-center ${
-                  open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                }`}
-                style={{ transitionDelay: `${i * 50}ms` }}
-              >
-                {getIcon(item.label)}
-                {item.label}
-              </Link>
-            );
-          })}
+        <div className="tech-grid absolute inset-0 opacity-40" />
+        <div className="relative flex flex-1 flex-col justify-center gap-2 px-8">
+          {navItems.map((item, i) => (
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={(e) => go(e, item.href)}
+              className={`flex items-baseline gap-4 border-b border-white/5 py-4 font-display text-3xl font-medium text-white transition-all duration-500 ${
+                open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+              }`}
+              style={{ transitionDelay: `${80 + i * 60}ms` }}
+            >
+              <span className="font-mono text-xs text-ion">0{i + 1}</span>
+              {item.label}
+            </a>
+          ))}
           <a
             href="#section-contact"
-            onClick={(e) => handleNavClick(e, '#section-contact')}
-            className={`mt-8 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-brand-500 to-accent px-6 py-3 text-base font-bold text-white shadow-xl shadow-brand-500/30 transition-all duration-500 ${
-              open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+            onClick={(e) => go(e, '#section-contact')}
+            className={`btn-primary mt-8 rounded-2xl px-6 py-4 text-center text-base font-semibold text-white transition-all duration-500 ${
+              open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
             }`}
-            style={{ transitionDelay: `${navItems.length * 50}ms` }}
+            style={{ transitionDelay: `${80 + navItems.length * 60}ms` }}
           >
-            Devis gratuit
-            <ArrowRight className="w-5 h-5" />
+            Démarrer un projet
           </a>
         </div>
       </div>

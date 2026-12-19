@@ -18,6 +18,9 @@ export const site = {
   whatsappUrl(): string {
     return `https://wa.me/${this.whatsapp}?text=${encodeURIComponent(this.whatsappMessage)}`;
   },
+  whatsappUrlWith(message: string): string {
+    return `https://wa.me/${this.whatsapp}?text=${encodeURIComponent(message)}`;
+  },
   logo: '/goolidev_logo.webp',
   ogImage: '/og-image.png',
 };

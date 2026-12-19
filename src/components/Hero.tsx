@@ -1,171 +1,120 @@
-import { ArrowRight, Monitor, Smartphone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { site } from '../data/site';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
+import { NeuralField } from './fx/NeuralField';
+import { Scramble } from './fx/Scramble';
+import { Tilt } from './fx/Tilt';
+import { Counter } from './fx/Counter';
 
-const slides = [
-  { type: 'web',    src: '/rme.webp', alt: 'Projet GooliDev 1' },
-  { type: 'web',    src: '/goolidev_full_stack_portrait.webp', alt: 'Projet GooliDev 2' },
-  { type: 'mobile', src: '/iut3.webp', alt: 'Projet GooliDev 3' },
-  { type: 'web',    src: '/pub4.webp', alt: 'Projet GooliDev 4' },
-];
+const WORDS = ['vos idées.', 'votre site web.', 'votre application.', 'votre marque.', 'vos ambitions.'];
 
 export function Hero() {
   return (
-    // On ajoute les classes rounded-t-[30%] pour les coins supérieurs
-     <section 
-      id="section-accueil" 
-      className="scroll-target relative overflow-hidden bg-gray-50 rounded-t-[5%] mt-[10px] pt-24 md:pt-28 lg:pt-32 pb-16 lg:pb-24"
-    >
-      {/* ... le reste de ton code reste identique ... */}
-      
-      {/* 1. Fond décoratif (Grille et halos lumineux) */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
-      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-500/10 blur-[100px] pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-accent/10 blur-[100px] pointer-events-none"></div>
+    <section id="section-accueil" className="scroll-target relative isolate flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32 lg:pt-28">
+      {/* Fond */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_70%_20%,rgba(14,125,194,0.28),transparent_60%),radial-gradient(50%_50%_at_10%_80%,rgba(56,189,248,0.12),transparent_60%)]" />
+        <NeuralField />
+        <div className="grid-floor opacity-60" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
+      </div>
 
-      <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-8 items-center">
-          
-          {/* — Colonne Texte — */}
-          <div className="space-y-8">
-            {/* Badge animé */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-600 text-xs md:text-sm font-semibold">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-500"></span>
-              </span>
-              Agence Digitale · Saisie · Imprimerie · Design
-            </div>
+      <div className="mx-auto grid w-full max-w-[1320px] items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
+        <div>
+          <p className="reveal is-in mb-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-300">
+            <span className="live-dot" />
+            Disponible · Garoua — Touboro, Cameroun
+          </p>
 
-            {/* Titre principal (H1) */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-[1.1]">
-              Boostez votre business avec des <br className="hidden lg:block"/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-accent to-brand-600">
-                solutions numériques.
-              </span>
-            </h1>
+          <h1 className="text-hero font-semibold leading-[0.98] text-white">
+            Nous donnons vie à
+            <br />
+            <span className="text-gradient-anim whitespace-nowrap">
+              <Scramble words={WORDS} />
+            </span>
+          </h1>
 
-            {/* Description */}
-            <p className="text-lg text-gray-600 max-w-xl leading-relaxed">
-              Saisie de documents, mise en page, flyers, création de sites web et applications mobiles. 
-              <strong className="text-gray-900"> GooliDev</strong> accompagne les cyber cafés, imprimeries et commerces locaux à se digitaliser rapidement.
-            </p>
+          <p className="mt-8 max-w-xl text-body leading-relaxed text-slate-400">
+            Sites web, applications mobiles, design graphique et services bureautiques.
+            <span className="text-slate-200"> GooliDev</span> conçoit des outils numériques solides pour les commerces,
+            écoles et entrepreneurs, du premier échange à la mise en ligne.
+          </p>
 
-            {/* Boutons d'action */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-2">
-              <a
-                className="group inline-flex items-center justify-center gap-2 text-white bg-gray-900 hover:bg-gray-800 rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 px-8 py-4 text-base font-bold"
-                href="#section-contact"
-              >
-                Demander un devis gratuit
-                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-              </a>
-              <a
-                href={site.whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp/10 text-whatsappDark hover:bg-whatsapp hover:text-white border border-whatsapp/20 transition-all px-8 py-4 text-base font-bold"
-              >
-                <WhatsAppIcon />
-                Discuter sur WhatsApp
-              </a>
-            </div>
-
-            {/* Preuves sociales (Statistiques) */}
-            <div className="flex items-center gap-6 pt-4 border-t border-gray-100">
-              <div className="flex -space-x-3">
-                {[
-                  { src: '/projets/loumotbr-icon.png', alt: 'LoumoTbr' },
-                  { src: '/iut3.webp', alt: 'IUT Family' },
-                  { src: '/rme.webp', alt: 'Projet GooliDev' },
-                  { src: '/pub4.webp', alt: 'Design GooliDev' },
-                ].map((c) => (
-                  <div key={c.alt} className="w-10 h-10 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center overflow-hidden">
-                    <img src={c.src} alt={c.alt} className="w-full h-full object-cover" loading="lazy" />
-                  </div>
-                ))}
-                <div className="w-10 h-10 rounded-full border-2 border-white bg-brand-50 flex items-center justify-center text-xs font-bold text-brand-600">
-                  +50
-                </div>
-              </div>
-              <div className="text-sm">
-                <p className="font-bold text-gray-900">Plus de 50 clients accompagnés</p>
-                <p className="text-gray-500 font-medium">Commerces, écoles et entrepreneurs au Cameroun</p>
-              </div>
-            </div>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a href="#section-contact" className="btn-primary group inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-4 font-semibold text-white">
+              Demander un devis gratuit
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+            <a
+              href={site.whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-4 font-semibold text-white"
+            >
+              <WhatsAppIcon className="h-5 w-5 text-whatsapp" />
+              Discuter sur WhatsApp
+            </a>
           </div>
 
-          {/* — Colonne Visuelle (Mockup animé) — */}
-          <div className="relative w-full max-w-lg mx-auto lg:max-w-none perspective-1000">
-            
-            {/* Lueur derrière le mockup */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-brand-400 to-accent opacity-20 blur-3xl rounded-full scale-90"></div>
+          <dl className="mt-14 grid max-w-lg grid-cols-3 divide-x divide-white/10 border-t border-white/10 pt-8">
+            {[
+              { n: 50, s: '+', l: 'clients accompagnés' },
+              { n: 7, s: '', l: 'métiers du numérique' },
+              { n: 24, s: 'h', l: 'pour un premier devis' },
+            ].map((k) => (
+              <div key={k.l} className="px-4 first:pl-0">
+                <dt className="font-display text-3xl font-semibold text-white md:text-4xl">
+                  <Counter to={k.n} suffix={k.s} />
+                </dt>
+                <dd className="mt-1 text-xs leading-snug text-slate-500">{k.l}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
-            {/* Conteneur des slides avec effet 3D */}
-            <div className="relative w-full aspect-[4/3] transform-style-3d rotate-y-[-10deg] rotate-x-[5deg] hover:rotate-y-0 hover:rotate-x-0 transition-transform duration-700">
-              {slides.map((s, i) => (
-                <div
-                  key={i}
-                  className="absolute inset-0 flex items-center justify-center opacity-0 animate-fade-slide"
-                  style={{ animationDelay: `${i * 3}s` }}
+        {/* Visuel : dernier projet livré */}
+        <div className="relative mx-auto w-full max-w-[560px]">
+          <div className="absolute -inset-10 -z-10 rounded-full bg-neon/20 blur-[90px]" />
+          <Tilt className="animate-float rounded-[28px]">
+            <div className="hud scanline relative overflow-hidden rounded-[28px] border border-white/10 bg-ink-800/80 p-3 shadow-[0_40px_120px_-30px_rgba(14,125,194,0.8)]">
+              <span className="hud-c hud-tl" /><span className="hud-c hud-tr" /><span className="hud-c hud-bl" /><span className="hud-c hud-br" />
+              <div className="mb-3 flex items-center justify-between px-2 pt-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-slate-400">
+                <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> En ligne</span>
+                <span>loumotbr.com</span>
+              </div>
+              <img
+                src="/projets/loumotbr.webp"
+                alt="LoumoTbr, supermarché en ligne de Touboro réalisé par GooliDev"
+                className="aspect-[16/10] w-full rounded-2xl object-cover"
+              />
+              <div className="flex items-end justify-between gap-4 px-2 pb-1 pt-4">
+                <div>
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ion">Dernière réalisation</p>
+                  <p className="mt-1 font-display text-xl font-semibold text-white">LoumoTbr — supermarché en ligne</p>
+                </div>
+                <a
+                  href="#section-realisations"
+                  aria-label="Voir les réalisations"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 text-white transition hover:border-neon hover:bg-neon/10"
                 >
-                  {s.type === 'mobile' ? (
-                    // Rendu Téléphone
-                    <div className="relative h-[110%] aspect-[9/19] rounded-[2.5rem] overflow-hidden bg-white shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-[8px] border-gray-900 z-20">
-                      <img
-                        alt={s.alt}
-                        className="object-cover object-top absolute inset-0 w-full h-full"
-                        src={s.src}
-                        loading={i === 0 ? 'eager' : 'lazy'}
-                      />
-                      {/* Encoche */}
-                      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-5 bg-black rounded-full z-30" />
-                    </div>
-                  ) : (
-                    // Rendu Ordinateur / Site Web
-                    <div className="w-[95%] relative z-10">
-                      <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-white shadow-[0_20px_50px_rgba(0,0,0,0.2)] border border-gray-200">
-                        {/* Barre de navigateur factice */}
-                        <div className="h-6 bg-gray-100 border-b border-gray-200 flex items-center px-3 gap-1.5">
-                          <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
-                          <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
-                          <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
-                        </div>
-                        <img
-                          alt={s.alt}
-                          className="object-cover object-top absolute top-6 inset-x-0 w-full h-[calc(100%-24px)]"
-                          src={s.src}
-                          loading={i === 0 ? 'eager' : 'lazy'}
-                        />
-                      </div>
-                      {/* Pied de l'écran */}
-                      <div className="mx-auto h-3 md:h-4 w-[40%] bg-gray-200 rounded-b-xl border-x border-b border-gray-300 shadow-md" />
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {/* Badges flottants décoratifs */}
-              <div className="absolute -right-6 top-10 bg-white p-3 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-3 animate-bounce z-30" style={{ animationDuration: '3s' }}>
-                <div className="bg-blue-50 text-blue-500 p-2 rounded-lg"><Monitor className="w-5 h-5" /></div>
-                <div>
-                  <p className="text-xs text-gray-500 font-medium">Sites Web</p>
-                  <p className="text-sm font-bold text-gray-900">Rapide & SEO</p>
-                </div>
+                  <ArrowUpRight className="h-5 w-5" />
+                </a>
               </div>
-
-              <div className="absolute -left-6 bottom-10 bg-white p-3 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-3 animate-bounce z-30" style={{ animationDuration: '4s', animationDelay: '1s' }}>
-                <div className="bg-purple-50 text-purple-500 p-2 rounded-lg"><Smartphone className="w-5 h-5" /></div>
-                <div>
-                  <p className="text-xs text-gray-500 font-medium">Applications</p>
-                  <p className="text-sm font-bold text-gray-900">iOS & Android</p>
-                </div>
-              </div>
-
             </div>
-          </div>
+          </Tilt>
+
         </div>
       </div>
+
+      <a
+        href="#section-services"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-slate-500 transition hover:text-white md:flex"
+      >
+        Défiler
+        <span className="relative h-10 w-px overflow-hidden bg-white/10">
+          <span className="absolute inset-x-0 top-0 h-1/2 animate-[scan_1.8s_linear_infinite] bg-neon" />
+        </span>
+      </a>
     </section>
   );
 }

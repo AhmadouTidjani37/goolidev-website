@@ -1,63 +1,66 @@
+import { useEffect, useRef, useState } from 'react';
 import { methodSteps } from '../data/method';
-import { site } from '../data/site';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
+import { SectionHead } from './fx/SectionHead';
+import { Reveal } from './fx/Reveal';
 
 export function Method() {
+  const ref = useRef<HTMLOListElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  // La ligne se remplit au fil du défilement
+  useEffect(() => {
+    const onScroll = () => {
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      setProgress(Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height + vh * 0.3))));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <div id="section-methode" className="scroll-target">
-      <section className="relative overflow-hidden bg-gray-100 py-10">
-        <div className="relative z-10 mx-auto max-w-[1780px] px-4 sm:px-6 lg:px-8 w-full">
-          <div className="relative overflow-hidden rounded-3xl shadow-xl bg-gradient-to-b from-gray-200 via-gray-200/40 to-white border border-gray-200/50 p-6 md:p-10 lg:p-14">
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16">
-              <div className="flex flex-col justify-center">
-                <p className="text-sm font-semibold uppercase tracking-wider text-brand-500 mb-3">
-                  Notre méthode
-                </p>
-                <h2 className="text-section font-bold text-gray-900 mb-5">
-                  Comment se passe <span className="text-brand-500">votre projet</span>
-                </h2>
-                <p className="text-body text-gray-700 mb-8 max-w-lg">
-                  Pas de jargon ni de surprise sur la facture. Chaque étape est validée avec vous avant
-                  de passer à la suivante.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <a
-                    className="inline-flex items-center justify-center px-6 py-3 text-sm md:text-base font-semibold text-white bg-gradient-to-r from-brand-500 to-brand-600 hover:from-accent hover:to-brand-500 rounded-xl transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
-                    href="#section-contact"
-                  >
-                    Demander un devis
-                  </a>
-                  <a
-                    href={site.whatsappUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm md:text-base font-semibold text-gray-800 bg-white border border-gray-200 rounded-xl transition-all hover:border-whatsapp hover:text-whatsappDark hover:-translate-y-0.5 active:translate-y-0"
-                  >
-                    <WhatsAppIcon className="w-5 h-5 text-whatsapp" />
-                    Poser une question
-                  </a>
-                </div>
-              </div>
-              <ol className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
-                {methodSteps.map((step) => (
-                  <li
-                    key={step.number}
-                    className="relative rounded-2xl bg-white/90 border border-gray-200 p-5 md:p-6 shadow-sm"
-                  >
-                    <span className="block text-3xl md:text-4xl font-bold text-brand-500/25 mb-3 tabular-nums">
-                      {step.number}
-                    </span>
-                    <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-2">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">{step.description}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+    <section id="section-methode" className="scroll-target relative overflow-hidden py-24 md:py-36">
+      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-6">
+        <SectionHead
+          index="04"
+          label="Méthode"
+          title={<>Comment se passe <span className="text-gradient">votre projet.</span></>}
+          intro="Pas de jargon ni de surprise sur la facture. Chaque étape est validée avec vous avant de passer à la suivante."
+        />
+
+        <ol ref={ref} className="relative grid gap-10 md:grid-cols-4 md:gap-6">
+          {/* Ligne de progression : horizontale sur ordinateur, verticale sur mobile */}
+          <span className="absolute left-[15px] top-0 h-full w-px bg-white/10 md:left-0 md:top-[15px] md:h-px md:w-full" />
+          <span
+            className="absolute left-[15px] top-0 w-px origin-top bg-gradient-to-b from-neon to-brand-500 md:hidden"
+            style={{ height: `${progress * 100}%` }}
+          />
+          <span
+            className="absolute left-0 top-[15px] hidden h-px origin-left bg-gradient-to-r from-brand-500 via-neon to-white shadow-[0_0_12px_rgba(56,189,248,0.9)] md:block"
+            style={{ width: `${progress * 100}%` }}
+          />
+
+          {methodSteps.map((step, i) => {
+            const on = progress >= i / methodSteps.length;
+            return (
+              <Reveal as="li" key={step.number} delay={i * 110} className="relative pl-14 md:pl-0 md:pt-16">
+                <span
+                  className={`absolute left-0 top-0 grid h-[31px] w-[31px] place-items-center rounded-full border font-mono text-[10px] transition-all duration-500 ${
+                    on ? 'border-neon bg-neon text-ink shadow-[0_0_20px_rgba(56,189,248,0.9)]' : 'border-white/20 bg-ink text-slate-400'
+                  }`}
+                >
+                  {step.number}
+                </span>
+                <h3 className="font-display text-xl font-semibold text-white">{step.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-400">{step.description}</p>
+              </Reveal>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
   );
 }

@@ -1,104 +1,52 @@
-import { ArrowRight, CheckCircle2, Globe, LayoutDashboard, PenTool, Smartphone, Printer, Bot, Video, Megaphone } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { services } from '../data/services';
-import type { Service } from '../types';
+import { SectionHead } from './fx/SectionHead';
+import { Reveal } from './fx/Reveal';
+import { trackSpot } from './fx/spotlight';
 
-// On ajoute les nouvelles icônes ici
-const iconMap: Record<Service['icon'], typeof Globe> = {
-  globe: Globe,
-  layout: LayoutDashboard,
-  smartphone: Smartphone,
-  pen: PenTool,
-  printer: Printer,
-  bot: Bot,
-  video: Video,
-  megaphone: Megaphone,
-};
+// Disposition « bento » : les deux premiers services prennent plus de place
+const span = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3'];
 
 export function Services() {
   return (
-    <div id="section-services" className="scroll-target">
-      <section className="relative bg-gray-50 py-20 md:py-28 overflow-hidden">
-        
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-100/50 blur-[100px] rounded-full pointer-events-none"></div>
+    <section id="section-services" className="scroll-target relative py-24 md:py-36">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-brand-500/10 blur-[120px]" />
+      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-6">
+        <SectionHead
+          index="01"
+          label="Expertises"
+          title={<>Un seul partenaire pour <span className="text-gradient">tout votre numérique.</span></>}
+          intro="Du document à imprimer à la plateforme en ligne, nous couvrons chaque besoin avec le même niveau d'exigence : rapide, propre et pensé pour vos clients."
+        />
 
-        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-gray-200 text-brand-600 text-sm font-semibold mb-6 shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-                Nos expertises
-              </div>
-              <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight leading-tight">
-                Des solutions <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-accent">concrètes</span> pour votre business.
-              </h2>
-            </div>
-            <p className="text-gray-600 max-w-md text-lg">
-              Du cyber café au commerce local, en passant par l'IA et la vidéo, nous avons l'outil digital qu'il vous faut.
-            </p>
-          </div>
-
-          {/* Grille à 3 colonnes */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => {
-              const Icon = iconMap[service.icon];
-
-              return (
-                <div
-                  key={service.id}
-                  className="group relative rounded-[2rem] overflow-hidden bg-white border border-gray-200 hover:border-brand-200 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl animate-fade-up flex flex-col"
-                  style={{ animationDelay: `${index * 100}ms`, opacity: 0 }}
-                >
-                  
-                  {/* Bandeau Image */}
-                  <div className="relative h-48 w-full overflow-hidden shrink-0">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
-                    
-                    {/* Icône flottante sur l'image */}
-                    <div className="absolute bottom-4 left-6 w-12 h-12 bg-white rounded-2xl shadow-lg flex items-center justify-center text-brand-500 group-hover:scale-110 transition-transform">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                  </div>
-
-                  {/* Contenu */}
-                  <div className="p-6 md:p-8 flex flex-col flex-1">
-                    <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-600 transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-500 text-sm leading-relaxed mb-6">
-                      {service.description}
-                    </p>
-
-                    <ul className="space-y-2 mb-8 flex-1">
-                      {service.features.map((f) => (
-                        <li key={f} className="flex items-start gap-2 text-sm text-gray-700 font-medium">
-                          <CheckCircle2 className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <a
-                      href={service.cta.href}
-                      className="inline-flex items-center justify-between gap-2 text-sm font-bold text-gray-900 bg-gray-100 hover:bg-brand-500 hover:text-white px-5 py-3 rounded-xl transition-all w-full mt-auto"
-                    >
-                      {service.cta.label}
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </a>
-                  </div>
+        <div onPointerMove={trackSpot} className="spot-group grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
+          {services.map((s, i) => (
+            <Reveal key={s.id} delay={(i % 3) * 90} className={`${span[i]} ${i === 6 ? 'md:col-span-2' : ''}`}>
+              <a href={s.cta.href} className="spot group flex h-full flex-col rounded-3xl p-7 md:p-9">
+                <div className="mb-10 flex items-start justify-between">
+                  <span className="font-mono text-xs tracking-[0.2em] text-ion">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-slate-400 transition-all duration-500 group-hover:rotate-45 group-hover:border-neon group-hover:text-white">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
                 </div>
-              );
-            })}
-          </div>
-
+                <h3 className="font-display text-2xl font-semibold text-white md:text-[28px]">{s.title}</h3>
+                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-slate-400">{s.description}</p>
+                <ul className="mt-8 flex flex-wrap gap-2 pt-2">
+                  {s.features.map((f) => (
+                    <li key={f} className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300">
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-auto flex items-center gap-2 pt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500 transition-colors group-hover:text-ion">
+                  {s.cta.label}
+                  <span className="h-px w-6 bg-current transition-all duration-500 group-hover:w-12" />
+                </span>
+              </a>
+            </Reveal>
+          ))}
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
