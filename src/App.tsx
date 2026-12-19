@@ -16,7 +16,7 @@ import { ServicesPage } from './pages/Services';
 
 function HomePage() {
   useEffect(() => {
-    document.title = 'GooliDev — sites web, applications mobiles, design et bureautique';
+    document.title = 'GooliDev - Sites web, applications mobiles, design et bureautique';
   }, []);
   return (
     <main>

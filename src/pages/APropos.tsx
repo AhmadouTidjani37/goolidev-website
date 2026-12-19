@@ -13,7 +13,7 @@ const pillars = [
 
 export function APropos() {
   useEffect(() => {
-    document.title = 'À propos de GooliDev | Agence digitale au Cameroun';
+    document.title = 'GooliDev - À propos de notre agence digitale';
     document.querySelector('meta[name="description"]')?.setAttribute(
       'content',
       'GooliDev accompagne les commerces, écoles, cyber cafés et imprimeries du Cameroun dans leur transformation numérique.'

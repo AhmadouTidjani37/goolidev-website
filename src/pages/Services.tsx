@@ -8,7 +8,7 @@ import { Tilt } from '../components/fx/Tilt';
 
 export function ServicesPage() {
   useEffect(() => {
-    document.title = 'Nos services & tarifs | GooliDev';
+    document.title = 'GooliDev - Nos services et tarifs';
     document.querySelector('meta[name="description"]')?.setAttribute(
       'content',
       'Les services GooliDev : création de sites web, applications mobiles, design graphique, intelligence artificielle, montage vidéo et saisie bureautique.'
