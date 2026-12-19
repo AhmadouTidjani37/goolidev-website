@@ -14,8 +14,8 @@ export function Realisations() {
               Des projets <span className="text-brand-500">en ligne</span>, utilisés tous les jours
             </h2>
             <p className="text-gray-600 text-body mt-4">
-              Chaque projet est présenté avec ce qu’il fait et les technologies utilisées. Les sites
-              sont en ligne : ouvrez-les et testez-les sur votre téléphone.
+              Chaque projet est présenté avec ce qu’il fait concrètement. Les sites sont en ligne :
+              ouvrez-les et testez-les sur votre téléphone.
             </p>
           </div>
 
@@ -79,30 +79,6 @@ export function Realisations() {
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-6 mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
-                      Technologies
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {p.techs.map((t) => (
-                        <span
-                          key={t.name}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white text-gray-700 font-medium px-2.5 py-1 text-xs"
-                        >
-                          {t.icon && (
-                            <img
-                              src={t.icon}
-                              alt=""
-                              aria-hidden="true"
-                              width={20}
-                              height={20}
-                              className="w-4 h-4 object-contain"
-                              loading="lazy"
-                            />
-                          )}
-                          {t.name}
-                        </span>
-                      ))}
-                    </div>
                     {p.link && (
                       <a
                         href={p.link}

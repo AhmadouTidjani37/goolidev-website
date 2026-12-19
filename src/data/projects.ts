@@ -14,7 +14,7 @@ export const projects: Project[] = [
       'Suivi de commande en temps réel et livreurs',
       'Messagerie client ↔ boutique et avis',
       'Espace commerçant : produits, commandes, ventes',
-      'Application installable (PWA) et version Android Flutter',
+      'Application installable sur téléphone et version Android',
     ],
     techs: [
       { name: 'React', icon: '/tech/react.svg' },
