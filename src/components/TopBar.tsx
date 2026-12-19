@@ -1,7 +1,7 @@
 import { site, socials } from '../data/site';
 import { SocialIcon } from './icons/SocialIcons';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
-import { Phone, Mail, Sparkles } from 'lucide-react';
+import { Phone, Mail } from 'lucide-react';
 
 export function TopBar() {
   return (
@@ -20,7 +20,7 @@ export function TopBar() {
             
             {/* Badge d'état animé (Cyan sur fond bleu clair) */}
             <div className="hidden md:flex items-center gap-1.5 text-cyan-300 bg-cyan-950/50 px-2.5 py-1 rounded-full border border-cyan-800/50">
-              <Sparkles className="w-3 h-3 animate-pulse text-cyan-400" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>Disponible pour vos projets</span>
             </div>
 

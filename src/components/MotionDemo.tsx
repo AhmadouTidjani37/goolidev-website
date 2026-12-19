@@ -1,4 +1,4 @@
-import { Check, MessageCircle, Zap, Printer, FileText, Bot, Video, Megaphone, Sparkles } from 'lucide-react';
+import { Check, MessageCircle, Zap, Printer, FileText, Bot, Video, Megaphone, BadgeCheck } from 'lucide-react';
 import { site } from '../data/site';
 
 export function Offres() {
@@ -83,7 +83,7 @@ export function Offres() {
           {/* En-tête */}
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-600 text-sm font-semibold mb-6 shadow-sm">
-              <Sparkles className="w-4 h-4 text-brand-500 animate-spin-slow" />
+              <BadgeCheck className="w-4 h-4 text-brand-500" />
               Tarifs transparents
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">

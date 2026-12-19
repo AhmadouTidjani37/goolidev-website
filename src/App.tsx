@@ -4,6 +4,8 @@ import { Navbar } from './components/Navbar';
 import { SideTOC } from './components/SideTOC';
 import { Hero } from './components/Hero';
 import { TechStack } from './components/TechStack';
+import { Services } from './components/Services';
+import { Offres } from './components/MotionDemo';
 import { Method } from './components/Method';
 import { Realisations } from './components/Realisations';
 import { Contact } from './components/Contact';
@@ -16,8 +18,10 @@ function HomePage() {
     <main className="space-y-8">
       <Hero />
       <TechStack />
-      <Method />
+      <Services />
       <Realisations />
+      <Offres />
+      <Method />
       <Contact />
     </main>
   );

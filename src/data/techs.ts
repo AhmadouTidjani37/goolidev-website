@@ -17,7 +17,7 @@ export const techStack: Tech[] = [
   { name: 'Photoshop', icon: '/tech/photoshop.svg' },
   { name: 'Illustrator', icon: '/tech/illustrator.svg' },
   { name: 'Figma', icon: '/tech/figma.svg' },
-  { name: 'Word', icon: '' }, 
-  { name: 'Excel', icon: '' },
-  { name: 'PDF / Impression', icon: '' },
+  { name: 'Word', icon: '/tech/word.svg' },
+  { name: 'Excel', icon: '/tech/excel.svg' },
+  { name: 'PDF / Impression', icon: '/tech/pdf.svg' },
 ];

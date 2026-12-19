@@ -8,7 +8,7 @@ export const services: Service[] = [
     description: 'Saisie de mémoires, mise en page, impression, scan et plastification. Un service rapide et soigné.',
     image: 'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=800&auto=format&fit=crop',
     features: ['Saisie de thèses et rapports', 'Mise en page de CV', 'Impression & Scan'],
-    techs: [{ name: 'Word', icon: '' }, { name: 'Excel', icon: '' }],
+    techs: [{ name: 'Word', icon: '/tech/word.svg' }, { name: 'Excel', icon: '/tech/excel.svg' }],
     cta: { label: 'Demander une saisie', href: '#section-contact' },
   },
   {

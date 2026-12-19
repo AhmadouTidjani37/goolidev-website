@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Sparkles, Code, Megaphone } from 'lucide-react';
+import { ArrowLeft, Briefcase, Code, Megaphone } from 'lucide-react';
 import { Services } from '../components/Services';
 import { Offres } from '../components/MotionDemo';
 
@@ -32,7 +32,7 @@ export function ServicesPage() {
             {/* Texte de présentation */}
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-cyan-300 text-sm font-semibold backdrop-blur-md">
-                <Sparkles className="w-4 h-4 animate-pulse" />
+                <Briefcase className="w-4 h-4" />
                 Nos Compétences
               </div>
               <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight">

@@ -1,4 +1,4 @@
-import { ArrowRight, Star, Monitor, Smartphone } from 'lucide-react';
+import { ArrowRight, Monitor, Smartphone } from 'lucide-react';
 import { site } from '../data/site';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
 
@@ -74,9 +74,14 @@ export function Hero() {
             {/* Preuves sociales (Statistiques) */}
             <div className="flex items-center gap-6 pt-4 border-t border-gray-100">
               <div className="flex -space-x-3">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center overflow-hidden">
-                    <img src={`https://i.pravatar.cc/100?img=${i + 10}`} alt="Client" className="w-full h-full object-cover" />
+                {[
+                  { src: '/projets/loumotbr-icon.png', alt: 'LoumoTbr' },
+                  { src: '/iut3.webp', alt: 'IUT Family' },
+                  { src: '/rme.webp', alt: 'Projet GooliDev' },
+                  { src: '/pub4.webp', alt: 'Design GooliDev' },
+                ].map((c) => (
+                  <div key={c.alt} className="w-10 h-10 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center overflow-hidden">
+                    <img src={c.src} alt={c.alt} className="w-full h-full object-cover" loading="lazy" />
                   </div>
                 ))}
                 <div className="w-10 h-10 rounded-full border-2 border-white bg-brand-50 flex items-center justify-center text-xs font-bold text-brand-600">
@@ -84,10 +89,8 @@ export function Hero() {
                 </div>
               </div>
               <div className="text-sm">
-                <div className="flex items-center gap-1 text-yellow-500 mb-0.5">
-                  {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
-                </div>
-                <p className="text-gray-500 font-medium">Déjà plus de 50 clients satisfaits</p>
+                <p className="font-bold text-gray-900">Plus de 50 clients accompagnés</p>
+                <p className="text-gray-500 font-medium">Commerces, écoles et entrepreneurs au Cameroun</p>
               </div>
             </div>
           </div>
