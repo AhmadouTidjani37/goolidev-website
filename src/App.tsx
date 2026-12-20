@@ -11,6 +11,7 @@ import { Realisations } from './components/Realisations';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Ambient } from './components/fx/Ambient';
+import { GooliAssistant } from './components/gooli/GooliAssistant';
 import { APropos } from './pages/APropos';
 import { ServicesPage } from './pages/Services';
 
@@ -53,6 +54,7 @@ function App() {
           </Routes>
           <Footer />
         </div>
+        <GooliAssistant />
       </div>
     </BrowserRouter>
   );
