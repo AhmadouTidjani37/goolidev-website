@@ -52,7 +52,7 @@ export default async function handler(req: Request): Promise<Response> {
 
   const upstream = await fetch('https://api.deepseek.com/chat/completions', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${"sk-93c890633371452a8951944cd5bc48a0"}` },
     body: JSON.stringify({
       model: 'deepseek-chat',
       stream: true,
