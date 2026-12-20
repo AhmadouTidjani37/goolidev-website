@@ -62,7 +62,11 @@ export default async function handler(req: Request): Promise<Response> {
     }),
   });
   if (!upstream.ok || !upstream.body) {
-    return new Response('Gooli est momentanément indisponible', { status: 502 });
+    // Code et message d'erreur de DeepSeek (ils ne contiennent jamais la clé), pour le diagnostic
+    let detail = '';
+    try { detail = (await upstream.text()).slice(0, 300); } catch { /* corps illisible */ }
+    console.error('DeepSeek', upstream.status, detail);
+    return new Response(`Gooli est momentanément indisponible (DeepSeek ${upstream.status}) ${detail}`, { status: 502 });
   }
 
   // Transforme le flux SSE de DeepSeek en texte brut, morceau par morceau
